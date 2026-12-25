@@ -1677,7 +1677,7 @@ function renderMail(){
  const href='mailto:'+CONFIG.contactEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(t('body'));
  $$('.address').forEach(n=>{n.textContent=CONFIG.contactEmail;n.href=href});
  $('.mail').href=href;
- $('.previewMail').forEach(n=>{n.href='mailto:'+CONFIG.contactEmail+'?subject='+encodeURIComponent(t('subject'))+'&body='+encodeURIComponent(t('body'))});
+ $$('.previewMail').forEach(n=>{n.href='mailto:'+CONFIG.contactEmail+'?subject='+encodeURIComponent(t('subject'))+'&body='+encodeURIComponent(t('body'))});
  if(formStatus)el('receipt').textContent=t(formStatus);
 }
 $$('[data-plan]').forEach(n=>n.onclick=()=>{selectedPlan=n.dataset.plan;renderMail()});
