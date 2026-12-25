@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta">SLATE — Mobile Shopify design and development</title>
-<meta name="description" content="SLATE designs and builds mobile Shopify product pages. Try an independent fit selector demo and test a 320px layout.">
+<meta name="description" content="Give mobile ad traffic a clear path to cart. Try native Shopify sizing and volume pricing in three interactive demos.">
 <link rel="icon" href="data:,">
 <script>
 const CONFIG = { contactEmail: 'runqishi7@gmail.com', formspreeEndpoint: '' };
@@ -239,14 +239,13 @@ th small{display:block;margin-top:6px}
 .matrix{margin:28px 0 18px}
 #handoff{margin:48px 0 0}
 #handoff .btn{margin-top:24px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:48px 0}
 .plan{display:flex;flex-direction:column;padding:24px;font-size:16px}
 .plan:nth-child(2){background:var(--accent-soft);border-color:var(--accent)}
 .plan h3{font-size:21px}
 .plan .amount{margin:20px 0;font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
 .plan .btn{margin-top:auto}
 .plan p{margin-bottom:14px}
-.pilot{padding:32px 0;border-block:1px solid var(--line);display:grid;gap:12px}
 .faq{margin:56px auto 0;max-width:780px}
 .faq h3{margin-bottom:18px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -338,29 +337,151 @@ form input{border-radius:12px;border:1px solid var(--line-strong);font-size:16px
  #stress #readings>div *{font-size:9pt}
  #stress #readings>div:last-child{grid-column:1}
 }
+
+/* Category selector and two bundle configurations */
+#try .heading{margin-bottom:28px}
+#categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+#categories button{background:white;border:1px solid var(--line-strong);border-radius:16px;padding:16px;text-align:left;justify-content:flex-start;line-height:1.3;font-size:17px;gap:14px}
+#categories img{width:52px;height:60px;object-fit:contain;background:white;border-radius:7px;flex:none}
+#categories small{display:block;margin-top:4px}
+#categories [aria-selected=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+#categories [aria-selected=true] small{color:var(--accent)}
+#categories button:focus-visible{outline-offset:3px}
+.bundle{margin-top:8px}
+.bundleGrid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(24px,4vw,64px)}
+.bundlePhoto{height:auto;max-height:420px;object-fit:contain}
+.shipping{padding:0 0 22px;margin-bottom:28px;border-bottom:1px solid var(--line);font-size:16px}
+.shipping output{font-size:14px}
+progress{appearance:none;display:block;width:100%;height:6px;margin-top:12px;border:0;background:var(--bg-gray);border-radius:5px;overflow:hidden;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background-color:var(--bg-gray)}
+progress::-webkit-progress-value{background:var(--accent)}
+.offer{display:grid;gap:12px}
+.offer h3{font-size:clamp(23px,2.2vw,34px)}
+.feature{font-size:17px}
+.bundleNote{border-left:2px solid var(--line-strong);padding-left:12px}
+.tiers{display:grid;gap:8px}
+.tiers button{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;line-height:1.3;text-align:left;padding:14px;background:white;border-radius:12px;border:1px solid var(--line-strong);font-size:16px}
+.tiers button:before{content:"";width:14px;height:14px;border:1px solid var(--line-strong);border-radius:50%;box-sizing:border-box}
+.tiers button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tiers button[aria-pressed=true]:before{border:4px solid var(--accent);background:white}
+.tiers small{display:block;margin-top:4px}
+.tiers .cost{text-align:right;font-variant-numeric:tabular-nums}
+.tiers .cost b{white-space:nowrap}
+.tiers .cost small{color:var(--accent)}
+.offer .link{justify-self:center}
+#try .stock+.link{display:block;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.standards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:32px 0}
+.standards svg{width:30px;height:30px;stroke-width:1.5;margin-bottom:14px}
+.standards p{font-size:17px;margin-top:12px;color:#565659}
+.plan ul{margin-top:0}
+.plan .amount{font-size:clamp(42px,4vw,60px)}
+.plan .badge{background:var(--bg-gray);color:var(--ink)}
+#handoff .standards .card{padding:clamp(20px,3vw,40px)}
+@media(min-width:761px){.plans{grid-template-columns:repeat(2,1fr)}.plan{padding:clamp(24px,3vw,40px)}}
+@media(max-width:900px){
+ #categories button{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px}
+ .bundleGrid{grid-template-columns:1fr 1.4fr;gap:18px}
+ .twins article:last-child{order:-1}
+}
+@media(max-width:760px){
+ .bundleGrid{grid-template-columns:1fr;gap:12px}
+ .bundlePhoto{height:168px}
+ .standards{grid-template-columns:1fr;gap:10px}
+ #categories{gap:6px}
+ #categories button{font-size:14px;padding:10px 3px;justify-content:start;border-radius:12px}
+ #categories small{font-size:13px}
+ #categories small>span{display:none}
+ #categories img{height:42px;width:42px}
+ #try .heading{margin-bottom:16px}
+ #try .heading .lead{font-size:17px}
+ #try .heading .tag{margin-bottom:8px}
+ .shipping{font-size:14px;margin-bottom:14px;padding-bottom:14px}
+ .shipping output{font-size:13px}
+ .offer{gap:10px}
+ .tiers button{padding:10px;gap:8px;font-size:15px}
+ .feature{font-size:15px}
+ .bundle .quickMode{display:flex;flex-wrap:wrap;gap:8px}
+ #apparelPane .conditions legend{float:none}
+ #apparelPane .choice{padding:9px 12px;font-size:14px}
+ #apparelPane .conditions{margin:12px 0;padding:12px 0}
+ #apparelPane .choice[data-mode=timeout],#apparelPane .choice[data-mode=connectionLost]{display:none}
+ .testGrid{gap:22px}
+ .testArea .small{text-align:center}
+}
+@media(max-width:380px){
+ .tiers button{grid-template-columns:14px minmax(0,1fr) minmax(72px,38%);padding:9px 7px}
+ #categories button{font-size:13px}
+ #categories b{overflow-wrap:normal}
+ .bundlePhoto{height:134px}
+ .plan .amount{font-size:40px}
+}
+@media print{.standards{margin:10px 0;grid-template-columns:1fr 1fr}.standards svg{display:none}#handoff .standards .card{padding:4px}.standards p{margin-top:3px}}
+
+/* On small screens the image and product heading share a row. */
+@media(max-width:760px){
+ #categories{margin:10px 0}
+ #categories button{gap:3px;padding-block:7px}
+ #categories b{display:flex;align-items:center;justify-content:center;min-height:2.6em}
+ #categories small{margin-top:2px}
+ #try>.row{flex-wrap:nowrap;gap:6px}
+ #try>.row .badge{font-size:12px;border-radius:9px;max-width:60%}
+ #try>.row [data-bag]{flex-shrink:0;gap:5px;font-size:14px}
+ .bundleGrid{display:grid;grid-template-columns:31% 1fr;gap:8px;align-items:center}
+ .bundlePhoto{grid-row:1;grid-column:1;height:auto}
+ .offer{display:contents}
+ .bundleHeading{grid-column:2;grid-row:1}
+ .offer h3{font-size:clamp(18px,5vw,23px);margin-top:4px}
+ .offer .feature{font-size:14px;line-height:1.4;margin-top:6px}
+ .offer>*:not(.bundleHeading){grid-column:1/-1}
+ .bundleNote{font-size:13px}
+ .offer .atc{margin:0}
+ .shipping{padding-bottom:8px;margin-bottom:4px}
+ .shipping .row{gap:3px 8px}
+ .shipping progress{margin-top:8px}
+ .bundle .quickMode{flex-wrap:nowrap}
+ .bundle .quickMode select{height:44px;padding:0 4px}
+ .bundle .quickMode>span{flex-shrink:0}
+ #apparelPane .conditions{border:0;margin:4px 0 14px;padding:0}
+ #apparelPane .conditions fieldset{gap:6px}
+ #apparelPane .conditions fieldset legend{margin-bottom:4px}
+ #apparelPane .conditions .row.between{gap:0}
+ #apparelPane .conditions .row.between .small{max-width:65%}
+ #apparelPane .conditions .row.between .link{font-size:13px}
+}
+@media(min-width:761px){
+ .bundleHeading h3{margin-top:8px}
+ .bundleHeading .feature{margin-top:12px}
+}
+
+.gearCompare{margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}
+.gearCompare summary{display:flex;justify-content:space-between;color:var(--accent);font-size:15px;font-weight:600}
+.gearCompare summary::after{content:"+";font:22px var(--mono)}
+.gearCompare[open] summary::after{content:"−"}
+.gearCompare figcaption{max-width:100%;margin:4px 0 16px}
+.gearCompare img{width:min(100%,390px);height:auto;margin:auto;border:1px solid var(--line)}
 </style>
-<noscript><style>.switch,.fallback,.lang,#copy,#try .conditions,#try .twins,#try .row,#try .result,.testGrid,#stress .row,#audit,.report,.changes,.menu .lang{display:none!important}</style></noscript>
+<noscript><style>.switch,.fallback,.lang,#copy,#try .conditions,#try .twins,#try .row,#try .result,.testGrid,#stress .row,#categories,.bundle,.report,.changes,.menu .lang{display:none!important}</style></noscript>
 </head>
 <body>
 <header><nav class="wrap" data-i18n-aria="nav">
 <a href="#top" class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3h21l-5 6H1zm0 8h21l-5 6H1zm0 8h21l-5 6H1z"/></svg>SLATE</a>
-<div class="links"><a href="#teardown"><span data-i18n="navteardown">01 Teardown</span></a><a href="#try"><span data-i18n="navtry">02 Try it</span></a><a href="#stress"><span data-i18n="navstress">03 Stress test</span></a><a href="#pricing"><span data-i18n="navpricing">Pricing</span></a><a href="#contact"><span data-i18n="navcontact">Contact</span></a></div><a class="address" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com</a>
+<div class="links"><a href="#teardown"><span data-i18n="navteardown">01 Teardown</span></a><a href="#try"><span data-i18n="navtry">02 Try it</span></a><a href="#stress"><span data-i18n="navstress">03 Stress test</span></a><a href="#pricing"><span data-i18n="navpricing">04 Pricing</span></a><a href="#contact"><span data-i18n="navcontact">Contact</span></a></div><a class="address" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com</a>
 <a class="mobile link" href="#try"><span data-i18n="try">Try it</span></a>
 <div class="lang"><button id="en" lang="en" aria-pressed="true">EN</button>/<button id="zh" lang="zh-CN" aria-pressed="false">中文</button></div>
-<details class="menu"><summary data-i18n-aria="menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></summary><div class="dropdown"><a href="#teardown"><span data-i18n="navteardown">01 Teardown</span></a><a href="#try"><span data-i18n="navtry">02 Try it</span></a><a href="#stress"><span data-i18n="navstress">03 Stress test</span></a><a href="#pricing"><span data-i18n="navpricing">Pricing</span></a><a href="#contact"><span data-i18n="navcontact">Contact</span></a><a href="mailto:runqishi7@gmail.com" class="address">runqishi7@gmail.com</a></div></details>
+<details class="menu"><summary data-i18n-aria="menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></summary><div class="dropdown"><a href="#teardown"><span data-i18n="navteardown">01 Teardown</span></a><a href="#try"><span data-i18n="navtry">02 Try it</span></a><a href="#stress"><span data-i18n="navstress">03 Stress test</span></a><a href="#pricing"><span data-i18n="navpricing">04 Pricing</span></a><a href="#contact"><span data-i18n="navcontact">Contact</span></a><a href="mailto:runqishi7@gmail.com" class="address">runqishi7@gmail.com</a></div></details>
 </nav></header>
 <main>
 <section id="top" class="wrap hero">
  <div class="heroGrid">
   <div class="intro">
-   <p class="small"><span data-i18n="eyebrow">Independent concept · One real product page</span></p><h1><span data-i18n="title">Mobile Shopify product pages, designed and built.</span></h1><p class="lead"><span data-i18n="sub">We rebuild the first screen of a Shopify product page — the photo, the fit selector, the Add to Cart — as native code that holds up on a slow phone, a double tap, and a sold-out size.</span></p>
-   <p class="mono task"><span data-i18n="task">Try a 34″ waist. Then pick an inseam.</span></p>
-   <div class="actions"><a href="#try" class="btn primary"><span data-i18n="primary">Try the fit selector</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#teardown" class="link"><span data-i18n="secondary">See the teardown</span></a></div>
-   <p class="small"><span data-i18n="disclaimer">Independent concept · Demo inventory · No purchase</span></p>
+   <p class="small"><span data-i18n="eyebrow">Mobile product pages · Shopify OS 2.0</span></p><h1><span data-i18n="title">Turn paid clicks into bigger carts.</span></h1><p class="lead"><span data-i18n="sub">Make it easy to buy from the first tap on a mobile ad. We put size selection and Add to Cart on the first screen, then build multi-buy offers to grow order value. Native Shopify OS 2.0 code, no paid app to slow things down.</span></p>
+   <p class="mono task"><span data-i18n="task">Try sizing, snack boxes and two-packs.</span></p>
+   <div class="actions"><a href="#try" class="btn primary"><span data-i18n="primary">Try all three</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#teardown" class="link"><span data-i18n="secondary">See the teardown</span></a></div>
+   <p class="small"><span data-i18n="disclaimer">Independent demos · No real orders</span></p>
   </div>
   <figure><picture class="heroImg"><source type="image/webp" media="(max-width:760px)" srcset="data:image/webp;base64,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 760w" sizes="100vw"><img src="assets/johnson-product.jpg" width="2331" height="2914" fetchpriority="high" data-alt="image" alt="Wool Tracker Pants"></picture><figcaption><span data-i18n="caption">Wool Tracker Pants — Loden · $259.95 · Johnson Woolen Mills. Product facts checked Dec 25, 2026.</span></figcaption></figure>
  </div>
- <p class="notice small"><span data-i18n="notice">Johnson Woolen Mills is not a client. This is a public product page we rebuilt as a working demo to show how we think and what we ship.</span></p>
+ <p class="notice small"><span data-i18n="notice">One public product page, rebuilt as an independent demo. See exactly where the first size option falls on a phone.</span></p>
 </section>
 <section id="teardown" class="block gray">
  <div class="wrap"><div class="heading"><span class="tag"><span data-i18n="tdTag">01 — Teardown</span></span><h2><span data-i18n="tdTitle">One photo, 48% of the screen.</span></h2><p class="lead"><span data-i18n="tdSub">This is the live mobile product page for Wool Tracker Pants at 390 × 844, captured Dec 25, 2026. Scroll to see what is actually above the fold — and what isn't.</span></p></div></div>
@@ -384,27 +505,83 @@ form input{border-radius:12px;border:1px solid var(--line-strong);font-size:16px
   <div class="changes" hidden><h3><span data-i18n="changes">What the rebuild changes</span></h3><ul><li><span data-i18n="change0">Same photo, whole: the waistband and hem stay in frame.</span></li>
 <li><span data-i18n="change1">Waist and inseam become tappable controls above the fold.</span></li>
 <li><span data-i18n="change2">Sold-out sizes are visible before you tap.</span></li>
-<li><span data-i18n="change3">Add to Cart is always on screen — and still works at 320px.</span></li></ul><a class="btn primary" href="#try"><span data-i18n="navtry">02 Try it</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<li><span data-i18n="change3">The rebuilt controls stay usable at 320px. Test the layout below.</span></li></ul><a class="btn primary" href="#try"><span data-i18n="navtry">02 Try it</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
  </div></div>
  <noscript><div class="wrap"><img src="assets/johnson-product.jpg" style="max-width:300px" loading="lazy" alt="Wool Tracker Pants"><h3>Wool Tracker Pants · $259.95</h3>Loden · Waist 32 / 34 / 36 / 38 / 40 (sold out) · Inseam 32″</div></noscript>
 </section>
 <section id="try" class="wrap block">
- <div class=""><div class="heading"><span class="tag"><span data-i18n="shopTag">02 — Try it</span></span><h2><span data-i18n="shopTitle">Add it to the bag. Then try to break it.</span></h2><p class="lead"><span data-i18n="shopSub">Same product, same simulated network, two builds. One waits silently; one tells you what is happening, blocks the double tap, and keeps your size when the last pair sells out.</span></p></div></div>
+ <div class=""><div class="heading"><span class="tag"><span data-i18n="shopTag">02 — Try it</span></span><h2><span data-i18n="shopTitle">What would your customer buy?</span></h2><p class="lead"><span data-i18n="shopSub">Pick a product. Try a slow connection or change the quantity. All three demos share one bag.</span></p></div></div>
+ <div id="categories" role="tablist" data-i18n-aria="categories">
+  <button type="button" id="tab-apparel" data-category="apparel" role="tab" aria-selected="true" aria-controls="apparelPane">
+   <img src="assets/johnson-product.jpg" loading="lazy" width="54" height="60" alt=""><span><b><span data-i18n="apparel">Apparel</span></b><small>$259.95 <span><span data-i18n="product">Wool Tracker Pants</span></span></small></span>
+  </button>
+  <button type="button" id="tab-snacks" data-category="snacks" role="tab" aria-selected="false" tabindex="-1" aria-controls="snacksPane">
+   <img src="assets/rulebreaker-product.png" loading="lazy" width="54" height="60" alt=""><span><b><span data-i18n="snacks">Snacks &amp; AOV</span></b><small>$29.99 <span><span data-i18n="snackName">Chocolate Brownies (12-Pack)</span></span></small></span>
+  </button>
+  <button type="button" id="tab-outdoor" data-category="outdoor" role="tab" aria-selected="false" tabindex="-1" aria-controls="outdoorPane">
+   <img src="assets/rigstrips-product.png" loading="lazy" width="54" height="60" alt=""><span><b><span data-i18n="outdoor">Outdoor Hardware</span></b><small>$49.95 <span><span data-i18n="gearName">SnoStrip Magnetic</span></span></small></span>
+  </button>
+ </div>
  <div class="row between"><span class="badge"><span data-i18n="sim">Demo inventory · Simulated connection · No purchase</span></span><button class="link" data-bag><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8zm4 0V6a4 4 0 0 1 8 0v2"/></svg> <span></span></button></div>
+ <div id="apparelPane" role="tabpanel" aria-labelledby="tab-apparel">
  <div class="conditions">
   <fieldset class="row" id="conditions"><legend><span data-i18n="network">Connection</span></legend><button class="choice" data-mode="normal"><span data-i18n="normal">Normal</span></button><button class="choice" data-mode="slow"><span data-i18n="slow">Slow (2.5s, simulated)</span></button><button class="choice" data-mode="last"><span data-i18n="last">Last one sells out (simulated)</span></button><button class="choice" data-mode="timeout"><span data-i18n="timeout">Timeout (simulated)</span></button><button class="choice" data-mode="connectionLost"><span data-i18n="connectionLost">Offline (simulated)</span></button></fieldset>
   <div class="row between"><span class="small"><span data-i18n="same">Simulated connection · Same response time</span></span><button class="link" id="clear"><span data-i18n="clear">Clear selection</span></button></div>
  </div>
- <p class="small" style="margin-bottom:16px"><span data-i18n="shared">Tap either button to run both. One shared demo bag.</span></p>
+ <p class="small" style="margin-bottom:16px"><span data-i18n="shared">Compare the same request. Either button runs both versions and adds at most one pair.</span></p>
  <div class="twins">
   <article class="card"><h3>A · <span data-i18n="nameA">Typical app-stacked page</span></h3><p class="small"><span data-i18n="infoA">Tap Add to Cart. The button goes quiet until the server answers.</span></p><div id="A" class="product"></div></article>
   <article class="card"><h3>B · <span data-i18n="nameB">SLATE rebuild</span></h3><p class="small"><span data-i18n="infoB">Tap Add to Cart. You get an instant receipt, a lock on double taps, and a way back if the size is gone.</span></p><div id="B" class="product"></div></article>
  </div>
- <div class="result row between"><output id="timing" aria-live="polite"></output><button id="resetDemo" class="link"><span data-i18n="restart">Start over</span></button></div>
- <p class="small"><span data-i18n="fair">Both builds share the same simulated response time. This shows how each build handles waiting and failure — it does not measure Johnson Woolen Mills' server. Price and variant data are real (checked Dec 25, 2026). Stock and network conditions are simulated.</span></p>
+ </div>
+ <article id="snacksPane" role="tabpanel" aria-labelledby="tab-snacks" class="bundle card" hidden>
+  <div class="shipping"><div class="row between"><b><span data-i18n="shipping">Free shipping demo · $50 in brownies</span></b><output id="shippingText"></output></div><progress id="shipMeter" max="5000" value="0" data-i18n-aria="shipping"></progress></div>
+  <div class="bundleGrid">
+   <img class="bundlePhoto" width="480" height="480" src="assets/rulebreaker-product.png" loading="lazy" data-alt="snackAlt" alt="">
+   <div class="offer">
+    <div class="bundleHeading"><p class="small">Rule Breaker Snacks</p>
+    <h3><span data-i18n="snackName">Chocolate Brownies (12-Pack)</span></h3>
+    
+    </div>
+    <fieldset><legend><span data-i18n="chooseBox">Choose a box count</span></legend><div class="tiers"></div></fieldset>
+    <p class="small bundleNote"><span data-i18n="snackClaim">Demo bundle pricing — live store lists single Box of 12 at $29.99</span></p>
+    <label class="quickMode"><span data-i18n="network">Connection</span><select data-i18n-aria="network"></select></label>
+    <button class="btn primary atc"></button>
+    <p class="status" aria-live="polite"></p>
+    <button class="link" data-bag><span></span></button>
+   </div>
+  </div>
+ </article>
+ <article id="outdoorPane" role="tabpanel" aria-labelledby="tab-outdoor" class="bundle card" hidden>
+  
+  <div class="bundleGrid">
+   <img class="bundlePhoto" width="480" height="480" src="assets/rigstrips-product.png" loading="lazy" data-alt="gearAlt" alt="">
+   <div class="offer">
+    <div class="bundleHeading"><p class="small">RigStrips</p>
+    <h3><span data-i18n="gearName">SnoStrip Magnetic</span></h3>
+    <p class="feature"><span data-i18n="gearFeature">Magnetic ski rest · Choose one side or both.</span></p>
+    </div>
+    <fieldset><legend><span data-i18n="chooseKit">Choose a setup</span></legend><div class="tiers"></div></fieldset>
+    <p class="small bundleNote"><span data-i18n="gearClaim">Demo bundle · The listed single unit is $49.95.</span></p>
+    <label class="quickMode"><span data-i18n="network">Connection</span><select data-i18n-aria="network"></select></label>
+    <button class="btn primary atc"></button>
+    <p class="status" aria-live="polite"></p>
+    <button class="link" data-bag><span></span></button>
+   </div>
+  </div>
+  <details class="gearCompare">
+   <summary><span data-i18n="gearCompare">Compare the original mobile page</span></summary>
+   <figure>
+    <figcaption><span data-i18n="gearObservation">Two gift card banners take up space above the product photo. The original offer was $49.95 for one strip.</span></figcaption>
+    <img src="assets/rigstrips-before.png" width="390" height="844" loading="lazy" data-alt="gearBeforeAlt" alt="RigStrips mobile page with two gift card banners above the SnoStrip photo">
+   </figure>
+  </details>
+ </article>
+ <div class="result row between"><output id="timing" aria-live="polite"></output><button id="resetDemo" class="link"><span data-i18n="resetBag">Reset demo &amp; empty bag</span></button></div>
+ <p class="small" id="fairness"><span data-i18n="fair">Simulated network and inventory. A and B share one response. Timing reflects this demo only.</span></p>
 </section>
 <section id="stress" class="block gray"><div class="wrap">
- <div class=""><div class="heading"><span class="tag"><span data-i18n="testTag">03 — Stress test</span></span><h2><span data-i18n="testTitle">Now make it ugly.</span></h2><p class="lead"><span data-i18n="testSub">Switch to a 320px phone, add a two-line product name, turn on a promo bar, and see what breaks before your customers do.</span></p></div></div>
+ <div class=""><div class="heading"><span class="tag"><span data-i18n="testTag">03 — Stress test</span></span><h2><span data-i18n="testTitle">Built for a thumb, tested at 320px.</span></h2><p class="lead"><span data-i18n="testSub">Change the width, title or stock on the apparel page. The measurements come from the layout in your browser.</span></p></div></div>
  <div class="row between"><fieldset class="row"><legend><span data-i18n="width">Width</span></legend><button class="choice mobileWidth" data-width="0"><span data-i18n="native">Device width</span></button><button class="choice" data-width="320">320px</button><button class="choice" data-width="390">390px</button><button class="choice" data-width="430">430px</button></fieldset><button class="link" id="resetStress"><span data-i18n="reset">Reset</span></button></div>
  <div class="row" style="margin-top:16px"><button class="toggle" id="long" aria-pressed="false"><span data-i18n="long">Two-line title</span></button><button class="toggle" id="promotion" aria-pressed="false"><span data-i18n="promotion">Promo bar</span></button><button class="toggle" id="sold" aria-pressed="false"><span data-i18n="sold">Simulate 34″ sold out</span></button></div>
  <div class="split testGrid">
@@ -419,64 +596,55 @@ form input{border-radius:12px;border:1px solid var(--line-strong);font-size:16px
 <div><dt><span data-i18n="m2">Add to Cart visible without scrolling</span></dt><dd>—</dd></div>
 <div><dt><span data-i18n="m3">Horizontal overflow</span></dt><dd>—</dd></div>
 <div><dt><span data-i18n="m4">Title wraps cleanly</span></dt><dd>—</dd></div>
-<div><dt><span data-i18n="m5">Price and options overlap</span></dt><dd>—</dd></div>
+<div><dt><span data-i18n="m5">Price clear of options</span></dt><dd>—</dd></div>
 <div><dt><span data-i18n="m6">Size buttons tap target</span></dt><dd>—</dd></div>
-<div><dt><span data-i18n="m7">Text at 200% zoom</span></dt><dd>—</dd></div>
-<div><dt><span data-i18n="m8">Safari toolbar / keyboard</span></dt><dd>—</dd></div>
-<div><dt><span data-i18n="m9">Reduced motion</span></dt><dd>—</dd></div>
-<div><dt><span data-i18n="m10">Keyboard only</span></dt><dd>—</dd></div></dl><p class="small"><span data-i18n="rule">If a button only fits by shrinking the text, it does not pass. We show "Needs scroll" instead.</span></p></div>
+</dl><p class="small"><span data-i18n="rule">If a button only fits by shrinking the text, it does not pass. We show "Needs scroll" instead.</span></p></div>
  </div>
- <div id="handoff"><h2><span data-i18n="verified">What's verified, and what isn't.</span></h2>
- <table class="matrix tableMobile" id="audit">
- <thead><tr><th><span data-i18n="record">Handoff sheet</span></th><th><span data-i18n="col0">This local demo</span><small><span data-i18n="status0">Measured today</span></small></th>
-<th><span data-i18n="col1">Authorized preview theme</span><small><span data-i18n="status1">Pending — needs store owner access</span></small></th>
-<th><span data-i18n="col2">Live store data</span><small><span data-i18n="status2">Pending — after launch</span></small></th></tr></thead><tbody><tr><th><span data-i18n="audit0">Layout at 320 / 390 / 430</span></th><td><span data-i18n="demo0">Measured</span></td><td><span data-i18n="stage0">Pending</span></td><td>—</td></tr>
-<tr><th><span data-i18n="audit1">Tap target sizes</span></th><td><span data-i18n="demo1">Measured</span></td><td><span data-i18n="stage1">Pending</span></td><td>—</td></tr>
-<tr><th><span data-i18n="audit2">Keyboard + focus</span></th><td><span data-i18n="demo2">Measured in this browser</span></td><td><span data-i18n="stage2">Pending</span></td><td>—</td></tr>
-<tr><th><span data-i18n="audit3">Real Safari toolbar / keyboard</span></th><td><span data-i18n="demo3">Not tested</span></td><td><span data-i18n="stage3">Pending</span></td><td>—</td></tr>
-<tr><th><span data-i18n="audit4">Real product data (price, variants, stock)</span></th><td><span data-i18n="demo4">Not connected</span></td><td><span data-i18n="stage4">Pending</span></td><td>—</td></tr>
-<tr><th><span data-i18n="audit5">Shopify Cart API</span></th><td><span data-i18n="demo5">Simulated</span></td><td><span data-i18n="stage5">Pending</span></td><td>—</td></tr>
-<tr><th><span data-i18n="audit6">Mobile add-to-cart rate</span></th><td><span data-i18n="demo6">Not measured</span></td><td><span data-i18n="stage6">Not measured</span></td><td><span data-i18n="real6">Pending</span></td></tr>
-<tr><th><span data-i18n="audit7">Checkout rate</span></th><td><span data-i18n="demo7">Not measured</span></td><td><span data-i18n="stage7">Not measured</span></td><td><span data-i18n="real7">Pending</span></td></tr>
-<tr><th><span data-i18n="audit8">Refunds / exchanges</span></th><td><span data-i18n="demo8">Not measured</span></td><td><span data-i18n="stage8">Not measured</span></td><td><span data-i18n="real8">Pending</span></td></tr>
-<tr><th><span data-i18n="audit9">A/B test result</span></th><td><span data-i18n="demo9">Not run</span></td><td><span data-i18n="stage9">Not run</span></td><td><span data-i18n="real9">Pending</span></td></tr></tbody>
- </table><p class="small"><span data-i18n="limits">We only claim what the first column can prove. Columns 2 and 3 stay "pending" until they actually happen. Primary metric: share of mobile product-page sessions with a successful add-to-cart. Test window, traffic split, and sample size are defined before launch; if traffic is too low, we report facts and uncertainty, not a made-up lift.</span></p>
+ <div id="handoff">
+  <h2><span data-i18n="verified">What we deliver</span></h2>
+  <div class="standards">
+   <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><h3><span data-i18n="std0">Native Shopify OS 2.0</span></h3><p><span data-i18n="stdBody0">Liquid, CSS and JavaScript. No additional app subscriptions or bulky third-party scripts.</span></p></article>
+   <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4M8 9h8m-6-2-2 2 2 2m4-4 2 2-2 2"/></svg><h3><span data-i18n="std1">Thumb-friendly from 320 to 430px</span></h3><p><span data-i18n="stdBody1">We check for touch targets of at least 44 × 44px and zero horizontal overflow across the range.</span></p></article>
+   <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><h3><span data-i18n="std2">Duplicate theme, easy rollback</span></h3><p><span data-i18n="stdBody2">Development stays off your live theme. Keep the previous theme for one-click rollback.</span></p></article>
+   <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3><span data-i18n="std3">A preview on your own phone</span></h3><p><span data-i18n="stdBody3">Open a working preview link. Pick a size, switch packs and check the bag before you approve.</span></p></article>
+  </div>
  <details class="report"><summary><span data-i18n="record">Handoff sheet</span></summary><div class="record small">
   <p><span data-i18n="source">Measured from johnson-before.png (390 × 844). Positions are CSS pixels from the top-left. Source: johnsonwoolenmills.com/products/tracker-pants.</span></p><p><span data-i18n="obs0">01 · The photo takes 403 of 844 pixels</span> · <span data-i18n="obs1">02 · "Waist" starts 7px from the bottom edge</span></p><p><span data-i18n="hypothesis">Hypothesis — visible sizing may help shoppers pick a size before scrolling.</span></p>
-  <p><span data-i18n="for1">For: one product template on Shopify OS 2.0</span> · <span data-i18n="pt13">320 / 390 / 430px stress test + handoff sheet</span> · <span data-i18n="rollback">Rollback — republish the previous theme.</span></p>
+  <p><span data-i18n="stdBody2">Development stays off your live theme. Keep the previous theme for one-click rollback.</span></p>
   <p id="tested"></p><button class="btn" id="print"><span data-i18n="print">Print record</span></button>
  </div></details>
- <a href="#contact" class="btn primary"><span data-i18n="request">Request a review of my product page</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+ <a href="#contact" class="btn primary"><span data-i18n="request">Discuss my product page</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </div></section>
 <section class="block wrap" id="pricing">
- <div class=""><div class="heading"><span class="tag"><span data-i18n="priceTag">Pricing</span></span><h2><span data-i18n="priceTitle">Agency retainer, or a fixed rebuild?</span></h2><p class="lead"><span data-i18n="priceSub">Compare a $10,000 monthly retainer with a fixed sprint for one product template. We're a small studio. The people who design your page also build it in native Shopify code.</span></p></div></div>
+ <div class=""><div class="heading"><span class="tag"><span data-i18n="priceTag">04 — Pricing</span></span><h2><span data-i18n="priceTitle">See the page before you pay.</span></h2><p class="lead"><span data-i18n="priceSub">One mobile product page. No deposit, no monthly contract. Try the finished build on your phone first.</span></p></div></div>
  <table class="matrix tableMobile" id="comparison"><thead><tr><th><span data-i18n="compare">Scope</span></th><th><span data-i18n="agency">Agency retainer example</span></th><th>SLATE</th></tr></thead>
- <tbody><tr><th><span data-i18n="category0">Cost</span></th><td><span data-i18n="other0">$10,000+/mo retainer</span></td><td><span data-i18n="our0">$1,950 fixed sprint</span></td></tr>
-<tr><th><span data-i18n="category1">Deliverables</span></th><td><span data-i18n="other1">Audit deck + Figma file</span></td><td><span data-i18n="our1">Working native Shopify sections</span></td></tr>
+ <tbody><tr><th><span data-i18n="category0">Cost</span></th><td><span data-i18n="other0">$10,000+/mo retainer</span></td><td><span data-i18n="our0">$950 after preview approval · $0 upfront</span></td></tr>
+<tr><th><span data-i18n="category1">Deliverables</span></th><td><span data-i18n="other1">Audit deck + Figma file</span></td><td><span data-i18n="our1">One working Shopify product page</span></td></tr>
 <tr><th><span data-i18n="category2">Development</span></th><td><span data-i18n="other2">Handed off to your dev or a separate quote</span></td><td><span data-i18n="our2">Same people who designed it</span></td></tr>
 <tr><th><span data-i18n="category3">Environment</span></th><td><span data-i18n="other3">—</span></td><td><span data-i18n="our3">Duplicate theme, one-click rollback</span></td></tr>
-<tr><th><span data-i18n="category4">Commitment</span></th><td><span data-i18n="other4">Monthly commitment</span></td><td><span data-i18n="our4">Approve the preview before you pay the balance</span></td></tr></tbody></table>
+<tr><th><span data-i18n="category4">Commitment</span></th><td><span data-i18n="other4">Monthly commitment</span></td><td><span data-i18n="our4">No charge if you decline the preview</span></td></tr></tbody></table>
  <p class="small"><span data-i18n="agencyNote">Illustrative comparison only. Agency pricing and scope vary.</span></p>
- <div class="plans"><article class="plan card"><h3><span data-i18n="plan0">Free Teardown</span></h3><div class="amount">$0</div><b><span data-i18n="for0">For: any Shopify product page</span></b><ul><li><span data-i18n="pt00">3 specific mobile issues, with screenshots and pixel positions</span></li>
-<li><span data-i18n="pt01">One rebuilt first-screen concept</span></li>
-<li><span data-i18n="pt02">A 2-minute screen recording (optional)</span></li></ul><p><span data-i18n="time0">Turnaround: 2 business days</span></p><p><span data-i18n="terms0">No call required.</span></p><a class="btn " href="#contact" data-plan="0"><span data-i18n="cta0">Send a URL</span></a></article>
-<article class="plan card"><h3><span data-i18n="plan1">Fixed Mobile Rebuild Sprint</span></h3><div class="amount">$1,950</div><p><span class="badge"><span data-i18n="slots">2 seed slots</span></span></p><b><span data-i18n="for1">For: one product template on Shopify OS 2.0</span></b><ul><li><span data-i18n="pt10">Teardown + fit selector design</span></li>
-<li><span data-i18n="pt11">Native Liquid / CSS / JS sections — no apps</span></li>
-<li><span data-i18n="pt12">Delivered on a duplicate theme, not your live store</span></li>
-<li><span data-i18n="pt13">320 / 390 / 430px stress test + handoff sheet</span></li>
-<li><span data-i18n="pt14">One-click rollback instructions</span></li></ul><p><span data-i18n="time1">Timeline: 10 business days</span></p><p><span data-i18n="terms1">Payment: 50% to start, 50% when you approve the preview</span></p><p class="small"><span data-i18n="balance">If you don't approve it, we remove the duplicate theme and you don't pay the balance.</span></p><a class="btn primary" href="#contact" data-plan="1"><span data-i18n="cta1">Start with a free teardown</span></a></article>
-<article class="plan card"><h3><span data-i18n="plan2">Ongoing</span></h3><div class="amount">$3,500<small><span data-i18n="month">/mo</span></small></div><b><span data-i18n="for2">For: established stores with steady traffic</span></b><ul><li><span data-i18n="pt20">One new page or experiment per month</span></li>
-<li><span data-i18n="pt21">Native build + QA sheet</span></li>
-<li><span data-i18n="pt22">Monthly readout of real store data</span></li>
-<li><span data-i18n="pt23">Cancel any month</span></li></ul><p><span data-i18n="terms2">We'll tell you honestly if your traffic is too low to test.</span></p><a class="btn " href="#contact" data-plan="2"><span data-i18n="cta2">Ask about Ongoing</span></a></article></div>
- <aside class="pilot"><h3><span data-i18n="pilot">Pilot Case Study Slots — 2 open</span></h3><p><span data-i18n="story">SLATE is new. We don't have a client wall yet, and we won't fake one. We're looking for 2 brands willing to let us publish a real before/after case study with real numbers — approved by you before it goes live.</span></p><p class="small"><span data-i18n="today">What we can show you today: this page, the working demo above, and a free teardown of your store.</span></p></aside>
- <div class="faq"><h3><span data-i18n="faq">Frequently asked questions</span></h3><details><summary><span data-i18n="q0">Do I need to give you my Shopify admin password?</span></summary><p><span data-i18n="a0">No. For a rebuild we use a collaborator invite limited to themes, and work only on a duplicate theme.</span></p></details>
-<details><summary><span data-i18n="q1">Will this work with my theme?</span></summary><p><span data-i18n="a1">If it's a Shopify OS 2.0 theme, yes. If not, we'll say so in the teardown.</span></p></details>
-<details><summary><span data-i18n="q2">Do you add apps?</span></summary><p><span data-i18n="a2">No. The rebuild is native Liquid, CSS, and JS. No app fees, no script bloat.</span></p></details>
-<details><summary><span data-i18n="q3">What if I don't like it?</span></summary><p><span data-i18n="a3">You approve the preview before anything goes live. If you don't approve it, the duplicate theme is removed and the balance is not due.</span></p></details></div>
+ <div class="plans">
+  <article class="plan card">
+   <h3><span data-i18n="plan0">Case Study Slot</span></h3>
+   <div class="row between"><div class="amount">$0</div><span class="badge"><span data-i18n="slots">2 spots per quarter</span></span></div>
+   <ul><li><span data-i18n="pt00">A full mobile rebuild of one flagship product page, in native Shopify OS 2.0 code on a duplicate theme.</span></li><li><span data-i18n="pt01">No fees. No upsell.</span></li><li><span data-i18n="pt02">Once you approve and launch, all we ask is permission to share the public URL and one honest comment from you.</span></li></ul>
+   <a class="btn" href="#contact" data-plan="0"><span data-i18n="cta0">Apply for a case study</span></a>
+  </article>
+  <article class="plan card">
+   <h3><span data-i18n="plan1">Single Product Page Rebuild</span></h3>
+   <div class="row between"><div class="amount">$950</div><b><span data-i18n="upfront">$0 upfront</span></b></div>
+   <ul><li><span data-i18n="pt10">We build one mobile product page on a duplicate theme first.</span></li><li><span data-i18n="pt11">Try the preview on your phone. Pay $950 only if you approve it.</span></li><li><span data-i18n="pt12">If you decline, we delete the draft theme. You owe nothing.</span></li></ul>
+   <a class="btn primary" href="#contact" data-plan="1"><span data-i18n="cta1">Request a $950 rebuild</span></a>
+  </article>
+ </div>
+ <div class="faq"><h3><span data-i18n="faq">Frequently asked questions</span></h3><details><summary><span data-i18n="q0">What does the free slot require?</span></summary><p><span data-i18n="a0">We offer two per quarter. Once you approve and publish, we ask to share the public page URL and one genuine comment. There are no fees or add-ons to buy.</span></p></details>
+<details><summary><span data-i18n="q1">When do I pay the $950?</span></summary><p><span data-i18n="a1">There is no deposit. Open the preview on your phone and approve it before paying. If you decline, we delete the draft theme at no charge.</span></p></details>
+<details><summary><span data-i18n="q2">Will you change my live store?</span></summary><p><span data-i18n="a2">We use a theme-only collaborator invite and build on a duplicate. You decide when to publish. The previous theme remains available for rollback.</span></p></details>
+<details><summary><span data-i18n="q3">Do I need another paid app?</span></summary><p><span data-i18n="a3">No. We build the agreed sizing or multi-buy controls in Liquid, CSS and JavaScript for Shopify OS 2.0. We check your theme and pricing rules before starting.</span></p></details></div>
 </section>
 <section id="contact" class="block white"><div class="wrap">
- <div class=""><div class="heading"><span class="tag"><span data-i18n="contactTag">Contact</span></span><h2><span data-i18n="contactTitle">Send one URL. Get three things to fix.</span></h2><p class="lead"><span data-i18n="contactSub">Email the product page you want reviewed. We reply within 2 business days.</span></p></div></div>
+ <div class=""><div class="heading"><span class="tag"><span data-i18n="contactTag">Contact</span></span><h2><span data-i18n="contactTitle">Which product page should we rebuild?</span></h2><p class="lead"><span data-i18n="contactSub">Email one Shopify product URL and the option you prefer. We reply within two business days.</span></p></div></div>
  <a class="address email" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com</a>
  <div class="actions"><button class="btn" id="copy"><span data-i18n="copy">Copy email</span></button><a class="btn primary mail" href="mailto:runqishi7@gmail.com"><span data-i18n="mail">Open in email app</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
  <p class="small" id="copyMsg" aria-live="polite"></p>
@@ -485,7 +653,7 @@ form input{border-radius:12px;border:1px solid var(--line-strong);font-size:16px
  <div id="formspree-mount" data-endpoint="" hidden></div>
 </div></section>
 </main>
-<footer class="wrap small"><p><span data-i18n="footer">SLATE — independent mobile Shopify studio. runqishi7@gmail.com</span></p><p><span data-i18n="legal">This page is an independent concept. Johnson Woolen Mills is not a client and has not endorsed it. Product facts checked Dec 25, 2026. Demo inventory and simulated connection are labeled.</span></p></footer>
+<footer class="wrap small"><p><span data-i18n="footer">SLATE — independent mobile Shopify studio. runqishi7@gmail.com</span></p><p><span data-i18n="legal">Independent concepts based on public product information from Johnson Woolen Mills, Rule Breaker Snacks and RigStrips, checked Dec 25, 2026. These brands are not clients and have not endorsed the demos.</span></p></footer>
 <dialog id="bag" aria-labelledby="bagTitle">
  <div class="row between"><h3 id="bagTitle"><span data-i18n="bag">Your bag</span></h3><button autofocus id="close" data-i18n-aria="close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
  <div id="items" aria-live="polite"></div>
@@ -500,32 +668,32 @@ const copy = {
     "navteardown": "01 Teardown",
     "navtry": "02 Try it",
     "navstress": "03 Stress test",
-    "navpricing": "Pricing",
+    "navpricing": "04 Pricing",
     "navcontact": "Contact",
-    "eyebrow": "Independent concept · One real product page",
-    "title": "Mobile Shopify product pages, designed and built.",
-    "sub": "We rebuild the first screen of a Shopify product page — the photo, the fit selector, the Add to Cart — as native code that holds up on a slow phone, a double tap, and a sold-out size.",
-    "task": "Try a 34″ waist. Then pick an inseam.",
-    "primary": "Try the fit selector",
+    "eyebrow": "Mobile product pages · Shopify OS 2.0",
+    "title": "Turn paid clicks into bigger carts.",
+    "sub": "Make it easy to buy from the first tap on a mobile ad. We put size selection and Add to Cart on the first screen, then build multi-buy offers to grow order value. Native Shopify OS 2.0 code, no paid app to slow things down.",
+    "task": "Try sizing, snack boxes and two-packs.",
+    "primary": "Try all three",
     "secondary": "See the teardown",
-    "disclaimer": "Independent concept · Demo inventory · No purchase",
+    "disclaimer": "Independent demos · No real orders",
     "caption": "Wool Tracker Pants — Loden · $259.95 · Johnson Woolen Mills. Product facts checked Dec 25, 2026.",
-    "notice": "Johnson Woolen Mills is not a client. This is a public product page we rebuilt as a working demo to show how we think and what we ship.",
+    "notice": "One public product page, rebuilt as an independent demo. See exactly where the first size option falls on a phone.",
     "tdTag": "01 — Teardown",
     "tdTitle": "One photo, 48% of the screen.",
     "tdSub": "This is the live mobile product page for Wool Tracker Pants at 390 × 844, captured Dec 25, 2026. Scroll to see what is actually above the fold — and what isn't.",
     "shopTag": "02 — Try it",
-    "shopTitle": "Add it to the bag. Then try to break it.",
-    "shopSub": "Same product, same simulated network, two builds. One waits silently; one tells you what is happening, blocks the double tap, and keeps your size when the last pair sells out.",
+    "shopTitle": "What would your customer buy?",
+    "shopSub": "Pick a product. Try a slow connection or change the quantity. All three demos share one bag.",
     "testTag": "03 — Stress test",
-    "testTitle": "Now make it ugly.",
-    "testSub": "Switch to a 320px phone, add a two-line product name, turn on a promo bar, and see what breaks before your customers do.",
-    "priceTag": "Pricing",
-    "priceTitle": "Agency retainer, or a fixed rebuild?",
-    "priceSub": "Compare a $10,000 monthly retainer with a fixed sprint for one product template. We're a small studio. The people who design your page also build it in native Shopify code.",
+    "testTitle": "Built for a thumb, tested at 320px.",
+    "testSub": "Change the width, title or stock on the apparel page. The measurements come from the layout in your browser.",
+    "priceTag": "04 — Pricing",
+    "priceTitle": "See the page before you pay.",
+    "priceSub": "One mobile product page. No deposit, no monthly contract. Try the finished build on your phone first.",
     "contactTag": "Contact",
-    "contactTitle": "Send one URL. Get three things to fix.",
-    "contactSub": "Email the product page you want reviewed. We reply within 2 business days.",
+    "contactTitle": "Which product page should we rebuild?",
+    "contactSub": "Email one Shopify product URL and the option you prefer. We reply within two business days.",
     "obs0": "01 · The photo takes 403 of 844 pixels",
     "desc0": "48% of the first screen goes to one photo. The title, price, color, and fit all sit in the bottom third.",
     "obs1": "02 · \"Waist\" starts 7px from the bottom edge",
@@ -540,18 +708,17 @@ const copy = {
     "change0": "Same photo, whole: the waistband and hem stay in frame.",
     "change1": "Waist and inseam become tappable controls above the fold.",
     "change2": "Sold-out sizes are visible before you tap.",
-    "change3": "Add to Cart is always on screen — and still works at 320px.",
+    "change3": "The rebuilt controls stay usable at 320px. Test the layout below.",
     "original": "Original",
     "rebuilt": "Rebuilt",
     "fallback": "Scroll animation is off on this device. Switch views instead.",
     "source": "Measured from johnson-before.png (390 × 844). Positions are CSS pixels from the top-left. Source: johnsonwoolenmills.com/products/tracker-pants.",
     "sim": "Demo inventory · Simulated connection · No purchase",
-    "fair": "Both builds share the same simulated response time. This shows how each build handles waiting and failure — it does not measure Johnson Woolen Mills' server. Price and variant data are real (checked Dec 25, 2026). Stock and network conditions are simulated.",
+    "fair": "Simulated network and inventory. A and B share one response. Timing reflects this demo only.",
     "live": "Live check",
     "rule": "If a button only fits by shrinking the text, it does not pass. We show \"Needs scroll\" instead.",
-    "verified": "What's verified, and what isn't.",
-    "limits": "We only claim what the first column can prove. Columns 2 and 3 stay \"pending\" until they actually happen. Primary metric: share of mobile product-page sessions with a successful add-to-cart. Test window, traffic split, and sample size are defined before launch; if traffic is too low, we report facts and uncertainty, not a made-up lift.",
-    "request": "Request a review of my product page",
+    "verified": "What we deliver",
+    "request": "Discuss my product page",
     "agencyNote": "Illustrative comparison only. Agency pricing and scope vary.",
     "same": "Simulated connection · Same response time",
     "menu": "Menu",
@@ -595,9 +762,7 @@ const copy = {
     "reset": "Reset",
     "pass": "Pass",
     "scroll": "Needs scroll",
-    "deviceCheck": "Needs device check",
     "fail": "Fail",
-    "unmeasured": "Not measured",
     "out": "Sold out",
     "only": "The only inseam offered",
     "select": "Select a waist",
@@ -609,58 +774,14 @@ const copy = {
     "m2": "Add to Cart visible without scrolling",
     "m3": "Horizontal overflow",
     "m4": "Title wraps cleanly",
-    "m5": "Price and options overlap",
+    "m5": "Price clear of options",
     "m6": "Size buttons tap target",
-    "m7": "Text at 200% zoom",
-    "m8": "Safari toolbar / keyboard",
-    "m9": "Reduced motion",
-    "m10": "Keyboard only",
-    "col0": "This local demo",
-    "status0": "Measured today",
-    "col1": "Authorized preview theme",
-    "status1": "Pending — needs store owner access",
-    "col2": "Live store data",
-    "status2": "Pending — after launch",
-    "audit0": "Layout at 320 / 390 / 430",
-    "demo0": "Measured",
-    "stage0": "Pending",
-    "audit1": "Tap target sizes",
-    "demo1": "Measured",
-    "stage1": "Pending",
-    "audit2": "Keyboard + focus",
-    "demo2": "Measured in this browser",
-    "stage2": "Pending",
-    "audit3": "Real Safari toolbar / keyboard",
-    "demo3": "Not tested",
-    "stage3": "Pending",
-    "audit4": "Real product data (price, variants, stock)",
-    "demo4": "Not connected",
-    "stage4": "Pending",
-    "audit5": "Shopify Cart API",
-    "demo5": "Simulated",
-    "stage5": "Pending",
-    "audit6": "Mobile add-to-cart rate",
-    "demo6": "Not measured",
-    "stage6": "Not measured",
-    "real6": "Pending",
-    "audit7": "Checkout rate",
-    "demo7": "Not measured",
-    "stage7": "Not measured",
-    "real7": "Pending",
-    "audit8": "Refunds / exchanges",
-    "demo8": "Not measured",
-    "stage8": "Not measured",
-    "real8": "Pending",
-    "audit9": "A/B test result",
-    "demo9": "Not run",
-    "stage9": "Not run",
-    "real9": "Pending",
     "category0": "Cost",
     "other0": "$10,000+/mo retainer",
-    "our0": "$1,950 fixed sprint",
+    "our0": "$950 after preview approval · $0 upfront",
     "category1": "Deliverables",
     "other1": "Audit deck + Figma file",
-    "our1": "Working native Shopify sections",
+    "our1": "One working Shopify product page",
     "category2": "Development",
     "other2": "Handed off to your dev or a separate quote",
     "our2": "Same people who designed it",
@@ -669,59 +790,27 @@ const copy = {
     "our3": "Duplicate theme, one-click rollback",
     "category4": "Commitment",
     "other4": "Monthly commitment",
-    "our4": "Approve the preview before you pay the balance",
-    "for0": "For: any Shopify product page",
-    "pt00": "3 specific mobile issues, with screenshots and pixel positions",
-    "pt01": "One rebuilt first-screen concept",
-    "pt02": "A 2-minute screen recording (optional)",
-    "time0": "Turnaround: 2 business days",
-    "terms0": "No call required.",
-    "cta0": "Send a URL",
-    "slots": "2 seed slots",
-    "for1": "For: one product template on Shopify OS 2.0",
-    "pt10": "Teardown + fit selector design",
-    "pt11": "Native Liquid / CSS / JS sections — no apps",
-    "pt12": "Delivered on a duplicate theme, not your live store",
-    "pt13": "320 / 390 / 430px stress test + handoff sheet",
-    "pt14": "One-click rollback instructions",
-    "time1": "Timeline: 10 business days",
-    "terms1": "Payment: 50% to start, 50% when you approve the preview",
-    "balance": "If you don't approve it, we remove the duplicate theme and you don't pay the balance.",
-    "cta1": "Start with a free teardown",
-    "for2": "For: established stores with steady traffic",
-    "pt20": "One new page or experiment per month",
-    "pt21": "Native build + QA sheet",
-    "pt22": "Monthly readout of real store data",
-    "pt23": "Cancel any month",
-    "terms2": "We'll tell you honestly if your traffic is too low to test.",
-    "cta2": "Ask about Ongoing",
-    "pilot": "Pilot Case Study Slots — 2 open",
-    "story": "SLATE is new. We don't have a client wall yet, and we won't fake one. We're looking for 2 brands willing to let us publish a real before/after case study with real numbers — approved by you before it goes live.",
-    "today": "What we can show you today: this page, the working demo above, and a free teardown of your store.",
-    "q0": "Do I need to give you my Shopify admin password?",
-    "a0": "No. For a rebuild we use a collaborator invite limited to themes, and work only on a duplicate theme.",
-    "q1": "Will this work with my theme?",
-    "a1": "If it's a Shopify OS 2.0 theme, yes. If not, we'll say so in the teardown.",
-    "q2": "Do you add apps?",
-    "a2": "No. The rebuild is native Liquid, CSS, and JS. No app fees, no script bloat.",
-    "q3": "What if I don't like it?",
-    "a3": "You approve the preview before anything goes live. If you don't approve it, the duplicate theme is removed and the balance is not due.",
+    "our4": "No charge if you decline the preview",
+    "q0": "What does the free slot require?",
+    "a0": "We offer two per quarter. Once you approve and publish, we ask to share the public page URL and one genuine comment. There are no fees or add-ons to buy.",
+    "q1": "When do I pay the $950?",
+    "a1": "There is no deposit. Open the preview on your phone and approve it before paying. If you decline, we delete the draft theme at no charge.",
+    "q2": "Will you change my live store?",
+    "a2": "We use a theme-only collaborator invite and build on a duplicate. You decide when to publish. The previous theme remains available for rollback.",
+    "q3": "Do I need another paid app?",
+    "a3": "No. We build the agreed sizing or multi-buy controls in Liquid, CSS and JavaScript for Shopify OS 2.0. We check your theme and pricing rules before starting.",
     "copy": "Copy email",
     "mail": "Open in email app",
     "noticeMail": "The button opens your own email app. This page does not send anything on its own.",
-    "subject": "Mobile teardown request — [store name]",
+    "subject": "Shopify mobile product page rebuild",
     "copied": "Copied",
     "footer": "SLATE — independent mobile Shopify studio. runqishi7@gmail.com",
-    "legal": "This page is an independent concept. Johnson Woolen Mills is not a client and has not endorsed it. Product facts checked Dec 25, 2026. Demo inventory and simulated connection are labeled.",
+    "legal": "Independent concepts based on public product information from Johnson Woolen Mills, Rule Breaker Snacks and RigStrips, checked Dec 25, 2026. These brands are not clients and have not endorsed the demos.",
     "body": "Product page URL:\r\nStore name:\r\nWhat worries you most on mobile (optional):",
-    "meta": "SLATE — Mobile Shopify design and development",
+    "meta": "SLATE — Mobile Shopify product pages for paid traffic",
     "try": "Try it",
     "agency": "Agency retainer example",
     "compare": "Scope",
-    "plan0": "Free Teardown",
-    "plan1": "Fixed Mobile Rebuild Sprint",
-    "plan2": "Ongoing",
-    "month": "/mo",
     "image": "Full view of the Loden wool trousers, waistband to hem",
     "capture": "Original mobile screen. Only the Waist heading fits at the bottom.",
     "view": "View bag",
@@ -733,12 +822,12 @@ const copy = {
     "connectionLost": "Offline (simulated)",
     "recorded": "Recorded (demo only)",
     "elapsed": "Shared response · measured locally",
-    "shared": "Tap either button to run both. One shared demo bag.",
+    "shared": "Compare the same request. Either button runs both versions and adds at most one pair.",
     "waiting": "Adding {size}…",
     "gone": "{size} just sold out. (simulated)",
     "saved": "We kept your {waist}″ waist.",
     "size": "{waist}″ waist · {length}″ inseam",
-    "stock": "40″ out of stock — checked Dec 25, 2026",
+    "stock": "40″ out of stock · Checked Dec 25, 2026",
     "close": "Close",
     "qty": "Qty",
     "subtotal": "Subtotal",
@@ -757,58 +846,103 @@ const copy = {
     "format": "Test viewport",
     "safety": "U.S. domestic · $200–$499.99",
     "simulated": "Simulated",
-    "below": "Below the fold",
-    "tryAgain": "Retry in Normal mode",
-    "reopen": "Check the bag before retrying.",
-    "run": "Run test",
-    "current": "Current selection",
     "more": "Add another",
     "tested": "Widths measured",
     "stockNote": "Demo stock only. Changes here do not alter your bag.",
     "testAdded": "Added in preview only",
     "resolution": "Frame larger than this screen. Readings use its actual layout, without scaling.",
-    "local": "Local demo",
-    "staging": "Authorized staging",
-    "post": "Post-launch live",
     "faq": "Frequently asked questions",
     "nav": "Main navigation",
     "see": "Source",
-    "description": "SLATE designs and builds mobile Shopify product pages. Try an independent fit selector demo and test a 320px layout.",
-    "term": "seed",
-    "already": "Added to bag",
-    "soldTrial": "Last one sells out (simulated)",
-    "infoAB": "Same response time"
+    "description": "Give mobile ad traffic a clear path to cart. Try native Shopify sizing and volume pricing in three interactive demos.",
+    "categories": "Product categories",
+    "apparel": "Apparel",
+    "snacks": "Snacks & AOV",
+    "outdoor": "Outdoor Hardware",
+    "snackName": "Chocolate Brownies (12-Pack)",
+    "gearName": "SnoStrip Magnetic",
+    "snackAlt": "Rule Breaker chocolate brownies",
+    "gearAlt": "RigStrips magnetic SnoStrip",
+    "snackClaim": "Demo bundle pricing — live store lists single Box of 12 at $29.99",
+    "gearClaim": "Demo bundle · The listed single unit is $49.95.",
+    "gearCompare": "Compare the original mobile page",
+    "gearObservation": "Two gift card banners take up space above the product photo. The original offer was $49.95 for one strip.",
+    "gearBeforeAlt": "RigStrips mobile page with two gift card banners above the SnoStrip photo",
+    "shipping": "Free shipping demo · $50 in brownies",
+    "leftToShip": "{amount} to go",
+    "unlocked": "Threshold reached",
+    "projected": "With this selection",
+    "chooseBox": "Choose a box count",
+    "chooseKit": "Choose a setup",
+    "box1": "1-Box",
+    "box2": "2-Box",
+    "box3": "3-Box",
+    "each": "/ box",
+    "unit1": "1-Unit",
+    "unit2": "2-Pack",
+    "oneSide": "One side of the vehicle",
+    "bothSides": "Both sides of vehicle",
+    "gearFeature": "Magnetic ski rest · Choose one side or both.",
+    "bundle": "Demo bundle",
+    "pieces": "{n} brownies",
+    "bundleAdd": "Add to Cart",
+    "busyBundle": "Adding your selection…",
+    "forty": "See alternatives for 40″",
+    "fortyMsg": "Waist 40″ was out of stock on Dec 25, 2026. These nearby sizes have the same 32″ inseam.",
+    "bundleFair": "Illustrative quantities and savings. No live store connection or real order.",
+    "resetBag": "Reset demo & empty bag",
+    "std0": "Native Shopify OS 2.0",
+    "stdBody0": "Liquid, CSS and JavaScript. No additional app subscriptions or bulky third-party scripts.",
+    "std1": "Thumb-friendly from 320 to 430px",
+    "stdBody1": "We check for touch targets of at least 44 × 44px and zero horizontal overflow across the range.",
+    "std2": "Duplicate theme, easy rollback",
+    "stdBody2": "Development stays off your live theme. Keep the previous theme for one-click rollback.",
+    "std3": "A preview on your own phone",
+    "stdBody3": "Open a working preview link. Pick a size, switch packs and check the bag before you approve.",
+    "plan0": "Case Study Slot",
+    "plan1": "Single Product Page Rebuild",
+    "slots": "2 spots per quarter",
+    "upfront": "$0 upfront",
+    "pt00": "A full mobile rebuild of one flagship product page, in native Shopify OS 2.0 code on a duplicate theme.",
+    "pt01": "No fees. No upsell.",
+    "pt02": "Once you approve and launch, all we ask is permission to share the public URL and one honest comment from you.",
+    "pt10": "We build one mobile product page on a duplicate theme first.",
+    "pt11": "Try the preview on your phone. Pay $950 only if you approve it.",
+    "pt12": "If you decline, we delete the draft theme. You owe nothing.",
+    "cta0": "Apply for a case study",
+    "cta1": "Request a $950 rebuild",
+    "bundleElapsed": "Simulated response · measured locally"
   },
   "zh": {
     "navteardown": "01 拆解",
     "navtry": "02 试下单",
     "navstress": "03 压力测试",
-    "navpricing": "定价",
+    "navpricing": "04 定价",
     "navcontact": "联系",
-    "eyebrow": "独立概念稿 · 一个真实商品页",
-    "title": "Shopify 移动端商品页，设计与原生开发。",
-    "sub": "我们把 Shopify 商品页的首屏——商品图、尺码选择、加入购物袋——重做成原生代码，在慢网、连点和断码时都不掉链子。",
-    "task": "先选 34 码腰围，再选裤长。",
-    "primary": "试试选码",
+    "eyebrow": "手机商品页重构 · Shopify OS 2.0",
+    "title": "接住广告流量，让顾客愿意多买。",
+    "sub": "顾客从手机广告点进来，首屏就能选好规格、顺畅加购。我们用 Shopify OS 2.0 原生代码做选码和多件阶梯价，帮你提高客单价，省掉收费插件的月费和加载负担。",
+    "task": "选腰围、挑零食盒数，或试试双件套。",
+    "primary": "试用三个类目",
     "secondary": "看首屏拆解",
-    "disclaimer": "独立概念稿 · 演示库存 · 不产生真实购买",
+    "disclaimer": "独立概念演示 · 不产生真实订单",
     "caption": "Wool Tracker Pants — Loden 色 · $259.95 · Johnson Woolen Mills。商品信息核验于 2026 年 12 月 25 日。",
-    "notice": "Johnson Woolen Mills 并非我们的客户。这是一个公开商品页的工作演示，用来展示我们的思路和交付物。",
+    "notice": "我们用一张公开商品页做了独立演示。看看在手机上，顾客要滑到哪里才能选第一个尺码。",
     "tdTag": "01 — 首屏拆解",
     "tdTitle": "一张商品图，占了 48% 的屏幕。",
     "tdSub": "这是 Wool Tracker Pants 在 390 × 844 手机视口下的真实商品页，截于 2026 年 12 月 25 日。向下滚动，看首屏里到底有什么，以及缺了什么。",
-    "shopTag": "02 — 试下单",
-    "shopTitle": "加一次购物袋，然后试着把它弄崩。",
-    "shopSub": "同一个商品、同一个模拟网络、两种实现。一个只会默默等待；另一个会告诉你正在发生什么、挡住连点，并在最后一件售罄时记住你选的尺码。",
+    "shopTag": "02 — 亲手试用",
+    "shopTitle": "换成你的顾客，会怎么买？",
+    "shopSub": "选个商品，试试慢网加购或切换件数。三个演示共用一个购物袋。",
     "testTag": "03 — 压力测试",
-    "testTitle": "现在，把它弄难看。",
-    "testSub": "切到 320px 宽的手机，加上两行标题、打开促销条，看看哪里会先崩——赶在顾客之前。",
-    "priceTag": "定价",
-    "priceTitle": "大机构月费，还是一次固定价重构？",
-    "priceSub": "用每月 $10,000 的机构服务示例，对比一次单商品模板的固定价重构。我们是精简团队，设计与原生 Shopify 开发由同一批人完成。",
+    "testTitle": "从 320px 起，用拇指就能操作。",
+    "testSub": "切换服饰页的宽度、标题和库存。下方读数来自你浏览器里的实际布局。",
+    "priceTag": "04 — 定价",
+    "priceTitle": "先看实机预览，再决定付款。",
+    "priceSub": "重做一个手机商品页，不收定金，不签月费合同。先用你的手机试完再决定。",
     "contactTag": "联系",
-    "contactTitle": "发来一个网址，换三条可改的问题。",
-    "contactSub": "把你最想诊断的商品页发到邮箱，我们会在 2 个工作日内回复。",
+    "contactTitle": "你想重做哪个商品页？",
+    "contactSub": "发来一个 Shopify 商品网址和你想选的方案。我们会在两个工作日内回复。",
     "obs0": "01 · 商品图占了 844 像素中的 403 像素",
     "desc0": "首屏 48% 给了一张图。标题、价格、颜色和版型全被挤进底部三分之一。",
     "obs1": "02 · “Waist” 距屏幕底边只剩 7 像素",
@@ -823,18 +957,17 @@ const copy = {
     "change0": "同一张图，完整保留：腰头和裤脚都在画面里。",
     "change1": "腰围和裤长变成首屏内可点选的控件。",
     "change2": "缺货尺码在你点之前就看得见。",
-    "change3": "加入购物袋始终在屏幕内——320px 宽也能用。",
+    "change3": "320px 宽度也能操作，下面可直接压测。",
     "original": "原版",
     "rebuilt": "重构版",
     "fallback": "此设备已关闭滚动动画，请直接切换视图。",
     "source": "测量自 johnson-before.png（390 × 844），坐标为距左上角的 CSS 像素。来源：johnsonwoolenmills.com/products/tracker-pants。",
     "sim": "演示库存 · 模拟网络 · 不产生真实购买",
-    "fair": "两种实现共用同一个模拟响应时间。这只展示两种实现如何处理等待和失败，并不代表 Johnson Woolen Mills 服务器的真实速度。价格与规格为真实信息（2026 年 12 月 25 日核验）。库存与网络状态为模拟。",
+    "fair": "网络与库存均为模拟。A、B 共用同一次响应，耗时仅反映本机演示。",
     "live": "实时验收单",
     "rule": "如果按钮只有靠缩小字体才放得下，就不算通过。我们如实显示“需要滚动”。",
-    "verified": "哪些已验证，哪些还没有。",
-    "limits": "我们只声称第一栏能证明的事。第二、三栏在真正发生之前一直写“待进行”。主要指标：移动端商品页会话中成功加入购物袋的会话占比。测试窗口、分流比例和样本量在上线前定好；流量不足就只报告事实和不确定性，不编造提升比例。",
-    "request": "请帮我诊断这个商品页",
+    "verified": "四项交付标准",
+    "request": "聊聊我的商品页",
     "agencyNote": "仅作方案比较，实际机构报价和交付范围各异。",
     "same": "模拟网络 · 两端响应时间相同",
     "menu": "菜单",
@@ -878,9 +1011,7 @@ const copy = {
     "reset": "重置",
     "pass": "通过",
     "scroll": "需要滚动",
-    "deviceCheck": "需真机核验",
     "fail": "未通过",
-    "unmeasured": "未测得",
     "out": "已售罄",
     "only": "官网唯一裤长",
     "select": "请选择腰围",
@@ -892,58 +1023,14 @@ const copy = {
     "m2": "加购按钮免滚动可见",
     "m3": "横向溢出",
     "m4": "标题换行正常",
-    "m5": "价格与选项重叠",
+    "m5": "价格与选项互不遮挡",
     "m6": "尺码按钮热区",
-    "m7": "200% 文字缩放",
-    "m8": "Safari 工具栏 / 软键盘",
-    "m9": "减少动态效果",
-    "m10": "纯键盘操作",
-    "col0": "本机演示",
-    "status0": "今日实测",
-    "col1": "授权测试主题",
-    "status1": "待进行——需店主授权",
-    "col2": "上线后真实数据",
-    "status2": "待进行——上线后",
-    "audit0": "320 / 390 / 430 布局",
-    "demo0": "已实测",
-    "stage0": "待进行",
-    "audit1": "热区尺寸",
-    "demo1": "已实测",
-    "stage1": "待进行",
-    "audit2": "键盘与焦点",
-    "demo2": "已在当前浏览器实测",
-    "stage2": "待进行",
-    "audit3": "真机 Safari 工具栏 / 软键盘",
-    "demo3": "未测试",
-    "stage3": "待进行",
-    "audit4": "真实商品数据（价格、规格、库存）",
-    "demo4": "未连接",
-    "stage4": "待进行",
-    "audit5": "Shopify Cart API",
-    "demo5": "模拟",
-    "stage5": "待进行",
-    "audit6": "移动端加购率",
-    "demo6": "未测得",
-    "stage6": "未测得",
-    "real6": "待进行",
-    "audit7": "结账率",
-    "demo7": "未测得",
-    "stage7": "未测得",
-    "real7": "待进行",
-    "audit8": "退款 / 换货",
-    "demo8": "未测得",
-    "stage8": "未测得",
-    "real8": "待进行",
-    "audit9": "A/B 测试结果",
-    "demo9": "未运行",
-    "stage9": "未运行",
-    "real9": "待进行",
     "category0": "费用",
-    "other0": "$10,000+/月 月费",
-    "our0": "$1,950 固定价冲刺",
+    "other0": "$10,000 起 / 月",
+    "our0": "预览满意再付 $950 · 0 定金",
     "category1": "交付物",
     "other1": "诊断报告 + Figma 图纸",
-    "our1": "可上线的原生 Shopify 代码",
+    "our1": "一个可直接操作的 Shopify 商品页",
     "category2": "谁来开发",
     "other2": "转给你的开发，或另行报价",
     "our2": "设计与开发是同一批人",
@@ -952,59 +1039,27 @@ const copy = {
     "our3": "主题副本运行，一键回滚",
     "category4": "风险",
     "other4": "按月承诺",
-    "our4": "确认预览后才付尾款",
-    "for0": "适合：任意一个 Shopify 商品页",
-    "pt00": "3 个具体的移动端问题，附截图和像素位置",
-    "pt01": "一版重构后的首屏概念稿",
-    "pt02": "一段 2 分钟的录屏讲解（可选）",
-    "time0": "交付时间：2 个工作日",
-    "terms0": "不需要开会。",
-    "cta0": "发来网址",
-    "slots": "2 个种子名额",
-    "for1": "适合：Shopify OS 2.0 的单个商品模板",
-    "pt10": "首屏拆解 + 选码区设计",
-    "pt11": "原生 Liquid / CSS / JS 代码——不装插件",
-    "pt12": "交付在主题副本上，不动你的线上店",
-    "pt13": "320 / 390 / 430px 压力测试 + 验收单",
-    "pt14": "一键回滚说明",
-    "time1": "周期：10 个工作日",
-    "terms1": "付款：开工 50%，你确认预览后 50%",
-    "balance": "如果你不满意，我们移除主题副本，你不必支付尾款。",
-    "cta1": "先做免费诊断",
-    "for2": "适合：有稳定流量的成熟店铺",
-    "pt20": "每月一个新页面或一个实验",
-    "pt21": "原生开发 + 验收单",
-    "pt22": "每月一次真实数据复盘",
-    "pt23": "随时按月取消",
-    "terms2": "如果你的流量还不足以做测试，我们会如实告诉你。",
-    "cta2": "咨询长期合作",
-    "pilot": "真实案例位 — 开放 2 个",
-    "story": "SLATE 是新工作室。我们还没有客户墙，也不会造假。现在招募 2 个种子合作品牌：我们做真实项目，你授权我们公开真实的改版前后数据和证言——发布前由你确认。",
-    "today": "今天能给你看的：这个页面、上面的可操作演示，以及一次对你店铺的免费诊断。",
-    "q0": "需要给你 Shopify 后台密码吗？",
-    "a0": "不需要。重构只需仅限主题权限的协作者邀请，并且只在主题副本上工作。",
-    "q1": "我的主题能用吗？",
-    "a1": "只要是 Shopify OS 2.0 主题就可以。不是的话，我们会在诊断里直接说明。",
-    "q2": "会装插件吗？",
-    "a2": "不会。重构全部是原生 Liquid、CSS 和 JS，没有插件月费，也没有脚本臃肿。",
-    "q3": "不满意怎么办？",
-    "a3": "任何东西上线前都要你确认。不确认，主题副本移除，尾款不用付。",
+    "our4": "预览不满意，分文不收",
+    "q0": "免费席位有什么条件？",
+    "a0": "每季度两席。你认可并上线后，允许我们展示公开商品页网址和一句真实评价。无需付款或购买附加服务。",
+    "q1": "什么时候支付 $950？",
+    "a1": "不收定金。用手机试完预览，满意才付。若不满意，删除草稿主题，不收费用。",
+    "q2": "会动我的线上店铺吗？",
+    "a2": "我们通过仅限主题权限的协作者邀请，在副本中开发。你决定何时发布，原主题保留以便回滚。",
+    "q3": "需要再装收费插件吗？",
+    "a3": "不需要。我们用原生 Liquid、CSS 和 JavaScript 实现约定的选码或多件购买功能，开工前核对主题和计价规则。",
     "copy": "复制邮箱",
     "mail": "用邮件客户端打开",
     "noticeMail": "按钮会打开你自己的邮件客户端。本页面本身不会发送任何内容。",
-    "subject": "移动端诊断申请 — [店铺名]",
+    "subject": "Shopify 移动商品页重构",
     "copied": "已复制",
     "footer": "SLATE — 独立移动端 Shopify 工作室。runqishi7@gmail.com",
-    "legal": "本页为独立概念稿。Johnson Woolen Mills 并非我们的客户，也未对本页背书。商品信息核验于 2026 年 12 月 25 日。演示库存与模拟网络均已明确标注。",
+    "legal": "Johnson Woolen Mills、Rule Breaker Snacks 与 RigStrips 均为基于公开商品信息的独立概念演示，非合作客户，不构成背书。核验日期为 2026-12-25。",
     "body": "商品页网址：\r\n店铺名称：\r\n你最担心的移动端问题（可选）：",
-    "meta": "SLATE — Shopify 移动端商品页设计与开发",
+    "meta": "SLATE — 为移动广告流量重构 Shopify 商品页",
     "try": "试下单",
     "agency": "机构月费示例",
     "compare": "对比项",
-    "plan0": "免费诊断",
-    "plan1": "固定价移动端重构冲刺",
-    "plan2": "长期合作",
-    "month": "/月",
     "image": "Loden 羊毛裤，腰头到裤脚完整展示",
     "capture": "原始手机首屏，底部只露出腰围标题。",
     "view": "查看购物袋",
@@ -1016,12 +1071,12 @@ const copy = {
     "connectionLost": "断网（模拟）",
     "recorded": "已记录（演示）",
     "elapsed": "共同响应耗时 · 本机实测",
-    "shared": "点击任一加购按钮即可同时运行两版，共用一个演示购物袋。",
+    "shared": "同一次请求，两种反馈。点任一按钮都会同时运行两版，最多加入一条裤子。",
     "waiting": "正在加入 {size}…",
     "gone": "{size} 刚刚售罄。（模拟）",
     "saved": "已为你保留 {waist} 码腰围。",
     "size": "{waist} 码腰围 · {length}″ 裤长",
-    "stock": "40 码缺货，核验于 2026 年 12 月 25 日",
+    "stock": "40 码缺货 · 2026 年 12 月 25 日核验",
     "close": "关闭",
     "qty": "数量",
     "subtotal": "小计",
@@ -1040,26 +1095,72 @@ const copy = {
     "format": "测试视口",
     "safety": "美国本土 · $200–$499.99",
     "simulated": "模拟",
-    "below": "首屏之外",
-    "tryAgain": "用正常网络重试",
-    "reopen": "重试前请先查看购物袋。",
-    "run": "运行测试",
-    "current": "当前选择",
     "more": "再加一件",
     "tested": "已测宽度",
     "stockNote": "演示库存。这里的压测不会改动购物袋。",
     "testAdded": "仅在预览中加入",
     "resolution": "画幅超过本机宽度，以下按实际布局测量，不缩放操作区。",
-    "local": "本机演示",
-    "staging": "授权测试主题",
-    "post": "上线后真实数据",
     "faq": "常见问题",
     "nav": "主导航",
     "see": "来源",
-    "description": "SLATE 设计与开发 Shopify 移动端商品页。亲手选码，测试 320px 窄屏布局。",
-    "term": "种子",
-    "already": "已加入购物袋",
-    "soldTrial": "最后一件售罄（模拟）"
+    "description": "让手机广告访客顺畅加购。亲手体验三个类目的原生 Shopify 选码与多件阶梯价。",
+    "categories": "商品类目",
+    "apparel": "服饰选码",
+    "snacks": "零食客单价",
+    "outdoor": "户外车品",
+    "snackName": "巧克力布朗尼（12 块装）",
+    "gearName": "SnoStrip 磁吸雪板架",
+    "snackAlt": "Rule Breaker 巧克力布朗尼",
+    "gearAlt": "RigStrips 磁吸雪板架",
+    "snackClaim": "演示组合价 · 官网仅列出单盒 12 块装，售价 $29.99",
+    "gearClaim": "演示双件套 · 官网单条售价 $49.95。",
+    "gearCompare": "对比原站手机页",
+    "gearObservation": "原页顶部两条礼品卡横幅占用了商品图上方的首屏空间，商品按单条售卖，每条 $49.95。",
+    "gearBeforeAlt": "RigStrips 原站手机截图，SnoStrip 商品图上方有两条礼品卡横幅",
+    "shipping": "免邮演示 · 布朗尼满 $50",
+    "leftToShip": "还差 {amount}",
+    "unlocked": "已达门槛",
+    "projected": "按所选商品计算",
+    "chooseBox": "选择盒数",
+    "chooseKit": "选择套装",
+    "box1": "1 盒",
+    "box2": "2 盒",
+    "box3": "3 盒",
+    "each": "/ 盒",
+    "unit1": "单条装",
+    "unit2": "双条装",
+    "oneSide": "车辆单侧",
+    "bothSides": "车辆两侧各一条",
+    "gearFeature": "磁吸固定雪板，单侧或双侧按需选。",
+    "bundle": "演示组合",
+    "pieces": "共 {n} 块",
+    "bundleAdd": "加入购物袋",
+    "busyBundle": "正在加入所选商品…",
+    "forty": "查看 40 码的替代选项",
+    "fortyMsg": "2026 年 12 月 25 日核验时 40 码已售罄。下列相邻腰围均为 32″ 裤长。",
+    "bundleFair": "多件方案和节省金额仅作演示。未接入真实店铺，不会下单。",
+    "resetBag": "重置演示并清空购物袋",
+    "std0": "原生 Shopify OS 2.0",
+    "stdBody0": "用 Liquid、CSS 和 JavaScript 开发，不增加插件月费，不加载臃肿的第三方脚本。",
+    "std1": "320–430px 拇指热区",
+    "stdBody1": "逐档检查主要操作热区至少 44 × 44px，并确保页面没有横向溢出。",
+    "std2": "主题副本开发，保留回滚方案",
+    "stdBody2": "只在主题副本开发，不改动线上主题。保留原主题，方便一键回滚。",
+    "std3": "用自己的手机验收",
+    "stdBody3": "拿到可操作的真实预览链接，亲手试选码或切换套装，检查购物袋后再决定。",
+    "plan0": "案例合作席位",
+    "plan1": "单个商品页重构",
+    "slots": "每季度仅 2 席",
+    "upfront": "0 定金",
+    "pt00": "完整重做一个主力手机商品页，用 Shopify OS 2.0 原生代码交付在主题副本上。",
+    "pt01": "零费用，没有隐形推销。",
+    "pt02": "唯一交换条件是你满意并上线后，允许我们展示公开网址和你的一句真实评价。",
+    "pt10": "我们先在主题副本上做好一个手机商品页。",
+    "pt11": "你用自己的手机点通预览，满意再付 $950。",
+    "pt12": "不满意就删除草稿主题，一分不收。",
+    "cta0": "申请案例席位",
+    "cta1": "咨询 $950 重构",
+    "bundleElapsed": "模拟响应 · 本机实测"
   }
 };
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
@@ -1113,7 +1214,7 @@ function product(id){
  const pane=el(id);
  pane.innerHTML=(probe?'<div class="promo" hidden>'+label('promo')+'<a href="https://www.johnsonwoolenmills.com/policies/shipping-policy" target="_blank" rel="noopener" class="small">'+label('safety')+' ↗</a></div>':'')+
  productPhoto+'<div><div class="row between"><h3>'+label('product')+'</h3><span class="money">$259.95</span></div><div class="color small">'+label('color')+'</div></div>'+
- '<fieldset><legend>'+label('waist')+'</legend><div class="sizes">'+inventory.map(w=>option(id,'waist',w)).join('')+'</div><small class="stock"></small></fieldset>'+
+ '<fieldset><legend>'+label('waist')+'</legend><div class="sizes">'+inventory.map(w=>option(id,'waist',w)).join('')+'</div><small class="stock"></small>'+(id==='B'?'<button id="recover40" type="button" class="link">'+label('forty')+'</button>':'')+'</fieldset>'+
  '<fieldset><legend>'+label('inseam')+'</legend><div class="row">'+option(id,'length',32)+(full?option(id,'length',30,true):'<small>'+label('only')+'</small>')+'</div>'+
  (full?'<small>'+label('demoLength')+'</small>':'')+'</fieldset>'+
  (full?'<label class="quickMode">'+label('network')+'<select data-i18n-aria="network">'+Array.from(document.querySelectorAll('[data-mode]'),b=>'<option value="'+b.dataset.mode+'" data-i18n="'+b.dataset.mode+'">'+t(b.dataset.mode)+'</option>').join('')+'</select></label>':'')+
@@ -1139,14 +1240,119 @@ const clean=()=>({waist:34,length:32,mode:'normal',phase:'idle',repeated:false,s
 let demo=clean(),serial=0;
 let stress={waist:34,length:32,sold:false,long:false,promotion:false,added:false,width:narrow.matches?0:390};
 const cart=new Map();
-const locked=()=>['pressing','pending'].includes(demo.phase);
+/* Each SKU and bundle has its own key. All money is in integer US cents.
+   Bundle tiers and the shipping threshold are examples, never store offers. */
+const catalog={
+ apparel:{image:'assets/johnson-product.jpg',title:'product',alt:'image'},
+ snacks:{image:'assets/rulebreaker-product.png',title:'snackName',alt:'snackAlt',prefix:'box',prices:[2999,5598,7797]},
+ outdoor:{image:'assets/rigstrips-product.png',title:'gearName',alt:'gearAlt',prefix:'unit',prices:[4995,8990]}
+};
+const packIDs=['snacks','outdoor'];
+const packDefaults=()=>({count:1,phase:'idle',ms:null,repeated:false});
+let packs={snacks:packDefaults(),outdoor:packDefaults()};
+let category='apparel';
+const tabs=$$('[data-category]');
+function chooseCategory(next){
+ if(locked())return;
+ category=next;
+ tabs.forEach(tab=>{
+  const active=tab.dataset.category===next;
+  tab.setAttribute('aria-selected',String(active));
+  tab.tabIndex=active?0:-1;
+  el(tab.getAttribute('aria-controls')).hidden=!active;
+ });
+ render();
+}
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>chooseCategory(tab.dataset.category);
+ tab.onkeydown=e=>{
+  const jump={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+  if(jump===undefined||locked())return;
+  e.preventDefault();chooseCategory(tabs[jump].dataset.category);tabs[jump].focus();
+ };
+});
+const packTotal=(key,n)=>catalog[key].prices[n-1];
+const packLabel=(key,n)=>t(catalog[key].prefix+n);
+const bagAmount=key=>Array.from(cart.values()).reduce((sum,item)=>sum+(!key||item.kind===key?item.unitCents*item.qty:0),0);
+function cartAdd(key,line){
+ const qty=(cart.get(key)?.qty||0)+1;
+ cart.set(key,{...line,qty});
+}
+function setupPack(key){
+ const panel=el(key+'Pane');
+ const picker=panel.querySelector('select');
+ for(const mode of ['normal','slow']){
+  const option=document.createElement('option');
+  option.value=option.dataset.i18n=mode;
+  picker.append(option);
+ }
+ picker.onchange=()=>changeMode(picker.value);
+ catalog[key].prices.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.dataset.pack=i+1;
+  b.onclick=()=>{
+   if(locked())return;
+   Object.assign(packs[key],packDefaults(),{count:i+1});render();
+  };
+  panel.querySelector('.tiers').append(b);
+ });
+ panel.querySelector('.atc').onclick=()=>addBundle(key);
+}
+function paintPack(key){
+ const panel=el(key+'Pane'),data=catalog[key],state=packs[key];
+ const snack=key==='snacks',qty=state.count,total=packTotal(key,qty);
+ const busy=state.phase==='pending',added=state.phase==='added';
+ const picker=panel.querySelector('select');
+ picker.value=demo.mode==='slow'?'slow':'normal';picker.disabled=locked();
+ panel.querySelectorAll('[data-pack]').forEach(b=>{
+  const n=Number(b.dataset.pack),cents=packTotal(key,n);
+  const detail=snack?t('pieces').replace('{n}',n*12):t(n===1?'oneSide':'bothSides');
+  const second=snack?money(cents/n)+' '+t('each'):n===2?t('bundle'):'';
+  pressed(b,n===qty);b.disabled=locked();
+  b.innerHTML='<span><b>'+packLabel(key,n)+'</b><small>'+detail+'</small></span>'+
+   '<span class="cost"><b>'+money(cents)+'</b>'+(second?'<small>'+second+'</small>':'')+'</span>';
+ });
+ if(snack){
+  const target=5000;
+  const amount=bagAmount('snacks')+(added?0:total);
+  el('shipMeter').value=Math.min(target,amount);
+  el('shippingText').textContent=(added?t('bag'):t('projected'))+' · '+money(amount)+' · '+
+   (amount>=target?t('unlocked'):t('leftToShip').replace('{amount}',money(target-amount)));
+ }
+ const cta=panel.querySelector('.atc'),status=panel.querySelector('.status');
+ cta.setAttribute('aria-disabled',String(locked()));
+ cta.textContent=busy?t('adding'):(added?t('more'):t('bundleAdd'))+' — '+money(total);
+ status.classList.toggle('busy',busy);
+ status.textContent=busy?t(state.repeated?'repeat':'busyBundle'):added?t('added')+' · '+packLabel(key,qty)+' · '+money(total):'';
+}
+async function addBundle(key){
+ const state=packs[key];
+ if(locked()){
+  if(state.phase==='pending'){state.repeated=true;paintPack(key)}
+  return;
+ }
+ const count=state.count;
+ const request=Object.freeze({kind:key,count,unitCents:packTotal(key,count),seq:++serial});
+ const start=performance.now();
+ state.phase='pending';state.ms=null;state.repeated=false;render();
+ await simulateResponse(demo.mode==='slow'?2500:850,'added');
+ if(request.seq!==serial)return;
+ state.ms=Math.round(performance.now()-start);
+ cartAdd(key+'-'+count,{kind:key,count,unitCents:request.unitCents});
+ state.phase='added';render();
+}
+packIDs.forEach(setupPack);
+
+const locked=()=>['pressing','pending'].includes(demo.phase)||packIDs.some(key=>packs[key].phase==='pending');
 const nItems=()=>Array.from(cart.values()).reduce((n,item)=>n+item.qty,0);
 function resetStatus(){
  serial++;demo.phase='idle';demo.ms=null;demo.repeated=false;demo.checked=false;demo.notify=false;
 }
 function changeMode(mode){
  if(locked())return;
- resetStatus();demo.mode=mode;demo.stock.clear();render();
+ if(category==='apparel'){resetStatus();demo.stock.clear()}
+ else Object.assign(packs[category],{phase:'idle',ms:null,repeated:false});
+ demo.mode=mode;render();
 }
 function simulateResponse(delayMs,outcome){
  return new Promise(resolve=>setTimeout(()=>resolve(outcome),delayMs));
@@ -1179,8 +1385,7 @@ async function submit(id){
  demo.ms=Number.isFinite(elapsed)?Math.round(elapsed):null;
  demo.phase=result;demo.repeated=false;
  if(result==='added'){
-  const prev=cart.get(request.key);
-  cart.set(request.key,{waist:w,length:l,qty:(prev?.qty||0)+request.qty});
+  cartAdd('apparel-'+request.key,{kind:'apparel',waist:w,length:l,unitCents:price});
  }else if(result==='soldout'){
   demo.stock.add(request.key);
  }
@@ -1192,11 +1397,11 @@ function paintProduct(id){
  const w=state.waist,l=compact?32:state.length;
  const same=l===state.length;
  const phase=probe?'idle':same?demo.phase:'idle';
- const busy=!probe&&locked();
+ const busy=!probe&&['pressing','pending'].includes(demo.phase);
  const unavailable=value=>value===40||(probe?state.sold&&value===34:demo.stock.has(combo(value,l)));
  const sold=unavailable(w);
  const missing=a&&phase==='soldout';
- const blocked=probe?false:busy;
+ const blocked=!probe&&locked();
  const modePicker=pane.querySelector('select');
  if(modePicker){modePicker.value=demo.mode;modePicker.disabled=busy}
  pane.querySelectorAll('input').forEach(n=>{
@@ -1214,14 +1419,15 @@ function paintProduct(id){
  let action=t('add'),status='';
  btn.disabled=false;
  btn.setAttribute('aria-disabled',String(busy));
- if(!w){action=t('select');btn.disabled=true}
+ if(blocked&&!busy){btn.disabled=true}
+ else if(!w){action=t('select');btn.disabled=true}
  else if(busy){
   action=a?'…':t('adding');
   if(!a)status=t('waiting').replace('{size}',sizeText(demo.waist,demo.length))+(demo.repeated?' '+t('repeat'):'');
   if(a)btn.disabled=true;
  }else if(sold){
   action=t('out');btn.disabled=true;
-  status=a?t('unavailable'):t('gone').replace('{size}',sizeText(w,l))+' '+t('saved').replace('{waist}',w);
+  status=a?t('unavailable'):w===40?t('fortyMsg'):t('gone').replace('{size}',sizeText(w,l))+' '+t('saved').replace('{waist}',w);
  }else if(phase==='timeout'){
   action=demo.checked?t('retry'):t('check');status=t('unknown');
  }else if(phase==='offline'){
@@ -1240,10 +1446,14 @@ function paintProduct(id){
 }
 function recovery(){
  const box=el('recovery'),{waist:w,length:l,phase}=demo;
- box.hidden=!(demo.stock.has(combo(w,l))||phase==='timeout');
+ box.hidden=!(w===40||demo.stock.has(combo(w,l))||phase==='timeout');
  if(box.hidden){box.replaceChildren();return}
  if(phase==='timeout'){
   box.innerHTML='<button class="btn" data-check>'+t('check')+'</button><button class="btn" data-retry '+(!demo.checked?'disabled':'')+'>'+t('retry')+'</button>';
+  return;
+ }
+ if(w===40){
+  box.innerHTML='<p>'+t('swap')+'</p><b>'+t('anotherWaist')+'</b>'+[38,36].filter(v=>!demo.stock.has(combo(v,32))).map(v=>'<button class="btn" data-alternative="'+combo(v,32)+'">'+sizeText(v,32)+'</button>').join('');
   return;
  }
  const alternative=l===32?30:32;
@@ -1255,12 +1465,17 @@ function recovery(){
 function render(){
  for(const id of modes)paintProduct(id);
  recovery();
+ el('recover40').disabled=locked();
+ tabs.forEach(b=>b.disabled=locked());
+ packIDs.forEach(paintPack);
+ el('fairness').textContent=t(category==='apparel'?'fair':'bundleFair');
  $$('[data-mode]').forEach(n=>{pressed(n,n.dataset.mode===demo.mode);n.disabled=locked()});
  el('clear').disabled=locked();
  $$('[data-bag]').forEach(n=>{
   n.querySelector('span').textContent=(n.closest('#A')?(lang==='zh'?'购物袋':'Bag'):t('view'))+' ('+nItems()+')';
  });
- const elapsed=t('elapsed')+' · '+(demo.ms===null?'—':demo.ms+' ms');
+ const time=category==='apparel'?demo.ms:packs[category].ms;
+ const elapsed=t(category==='apparel'?'elapsed':'bundleElapsed')+' · '+(time===null?'—':time+' ms');
  el('timing').textContent=elapsed;
  $$('.previewLine').forEach(line=>{
   const [a,b]=line.querySelectorAll('output');
@@ -1271,8 +1486,14 @@ function render(){
  if(el('bag').open)renderBag();
  updateLabels();
 }
-function restart(){serial++;demo=clean();cart.clear();render()}
+function restart(){serial++;demo=clean();packIDs.forEach(k=>packs[k]=packDefaults());cart.clear();render()}
 modes.forEach(product);
+el('recover40').onclick=()=>{
+ if(locked())return;
+ resetStatus();demo.stock.clear();demo.waist=40;demo.length=32;demo.mode='normal';demo.phase='soldout';render();
+ el('recovery').querySelector('button').focus({preventScroll:true});
+ el('recovery').scrollIntoView({block:'center'});
+};
 el('resetDemo').onclick=restart;
 el('clear').onclick=()=>{resetStatus();demo.waist=null;render()};
 $$('[data-mode]').forEach(n=>n.onclick=()=>changeMode(n.dataset.mode));
@@ -1283,7 +1504,7 @@ el('recovery').onclick=e=>{
   demo.mode='normal';resetStatus();render();$('#B .atc').focus();
  }else if(b.hasAttribute('data-notify')){
   demo.notify=true;b.textContent=t('recorded');b.setAttribute('aria-label',b.textContent);
- }else if(b.hasAttribute('data-start')){restart();$('#B .atc').focus()}
+ }else if(b.hasAttribute('data-start')){serial++;demo=clean();render();$('#B .atc').focus()}
  else if(b.hasAttribute('data-check'))openBag();
  else if(b.hasAttribute('data-retry')&&demo.checked){$('#B .atc').focus();submit('B')}
 };
@@ -1291,9 +1512,16 @@ const drawer=el('bag');
 let returnFocus,closing;
 function renderBag(){
  const count=nItems();
- el('items').innerHTML=count?Array.from(cart,([id,item])=>'<div class="bagLine">'+productPhoto+'<div><b>'+t('product')+'</b><p class="small">Loden · '+sizeText(item.waist,item.length)+(item.length===30?' · '+t('demoOption'):'')+'</p><p>'+t('qty')+' '+item.qty+' × '+money(price)+'</p><button class="link" data-remove="'+id+'">'+t('remove')+'</button></div></div>').join(''):'<p style="margin:24px 0">'+t('empty')+'</p>';
- el('subtotal').textContent=money(count*price);
- translate(el('items'));updateLabels();
+ el('items').innerHTML=count?Array.from(cart,([id,item])=>{
+  const data=catalog[item.kind],clothes=item.kind==='apparel';
+  const detail=clothes?'Loden · '+sizeText(item.waist,item.length)+(item.length===30?' · '+t('demoOption'):''):
+   packLabel(item.kind,item.count)+(item.count>1?' · '+t('bundle'):'');
+  return '<div class="bagLine"><img src="'+data.image+'" alt="'+t(data.alt)+'"><div><b>'+t(data.title)+'</b>'+
+   '<p class="small">'+detail+'</p><p>'+t('qty')+' '+item.qty+' × '+money(item.unitCents)+'</p>'+
+   '<button class="link" data-remove="'+id+'">'+t('remove')+'</button></div></div>';
+ }).join(''):'<p style="margin:24px 0">'+t('empty')+'</p>';
+ el('subtotal').textContent=money(bagAmount());
+ updateLabels();
 }
 function openBag(){
  if(drawer.open)return;
@@ -1316,7 +1544,13 @@ drawer.oncancel=e=>{e.preventDefault();closeBag()};
 drawer.onclick=e=>{
  if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)closeBag();
  const key=e.target.closest('[data-remove]')?.dataset.remove;
- if(key){cart.delete(key);if(demo.phase==='added')resetStatus();render();el('keep').focus()}
+ if(key){
+  const removed=cart.get(key);
+  cart.delete(key);
+  if(removed.kind==='apparel'&&demo.phase==='added'&&!locked())resetStatus();
+  if(packs[removed.kind]?.count===removed.count&&packs[removed.kind].phase==='added')packs[removed.kind].phase='idle';
+  render();el('keep').focus();
+ }
 };
 
 /* The pinned frame only repaints on demand. Interactive state lives outside scroll progress. */
@@ -1407,8 +1641,7 @@ function measure(){
  const checks=[
   ['pass',width+'px'],[pass(button.width>=44&&button.height>=44),size(button.width,button.height)],
   [visible&&!occluded?'pass':'scroll'],[pass(!overflow),overflow+'px'],[pass(cleanTitle)],[pass(!collides)],
-  [pass(minW>=44&&minH>=44),size(minW,minH)],['deviceCheck'],['deviceCheck'],
-  [reduced.matches&&!pin?'pass':'deviceCheck'],['deviceCheck']
+  [pass(minW>=44&&minH>=44),size(minW,minH)]
  ];
  if(!inner.height||!width)return;
  metrics.forEach((n,i)=>{
@@ -1418,9 +1651,6 @@ function measure(){
  });
  tested.add(width);
  el('tested').textContent=t('tested')+' · '+Array.from(tested).sort((a,b)=>a-b).join(' / ')+'px';
- const all=[320,390,430].every(w=>tested.has(w));
- $('#audit tbody tr:first-child td').textContent=all?t('demo0'):Array.from(tested).join(' / ')+'px';
- $('#audit tbody tr:nth-child(3) td').textContent=t('deviceCheck');
 }
 const observer=new ResizeObserver(scheduleMeasure);
 [viewport,el('probe'),$('#probe h3'),$('#probe .atc')].forEach(n=>observer.observe(n));
@@ -1441,15 +1671,15 @@ narrow.addEventListener('change',()=>{stress.width=narrow.matches?0:390;layoutPr
 window.addEventListener('resize',()=>{queueStory();layoutProbe()},{passive:true});
 
 /* Static mode never claims delivery. Only enable the remote form after inbox testing. */
-let ongoing=false,formStatus='';
+let selectedPlan='',formStatus='';
 function renderMail(){
- const subject=ongoing?t('cta2'):t('subject');
+ const subject=selectedPlan?t('cta'+selectedPlan):t('subject');
  const href='mailto:'+CONFIG.contactEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(t('body'));
  $$('.address').forEach(n=>{n.textContent=CONFIG.contactEmail;n.href=href});
  $('.mail').href=href;
  if(formStatus)el('receipt').textContent=t(formStatus);
 }
-$$('[data-plan]').forEach(n=>n.onclick=()=>{ongoing=n.dataset.plan==='2';renderMail()});
+$$('[data-plan]').forEach(n=>n.onclick=()=>{selectedPlan=n.dataset.plan;renderMail()});
 el('copy').onclick=async()=>{
  try{
   await navigator.clipboard.writeText(CONFIG.contactEmail);
