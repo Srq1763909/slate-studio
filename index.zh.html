@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23151514%22/%3E%3Cpath%20fill%3D%22%23F4F0E8%22%20d%3D%22M21%207%2018.5%2010.5C15%208%2010%208%2010%2010.5C10%2013%2021%2012%2021%2019.5C21%2027%2010%2029%204%2023L7%2019.5C10%2022.5%2016%2023%2016%2020C16%2017%205%2018%205%2011C5%204%2015%202%2021%207Z%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2223%22%20r%3D%223%22%20fill%3D%22%23C23A1F%22/%3E%3C/svg%3E">
 <title>SLATE Studio — 独立品牌店铺体验与转化设计</title>
-<meta name="description" content="SLATE Studio — 1-on-1 Shopify storefront & mobile conversion design for independent consumer brands, backed by hands-on experience across 50+ e-commerce brands and source factories.">
+<meta name="description" content="SLATE Studio 由创始人一对一服务独立消费品牌，结合中国电商实战经验，重塑 Shopify 商品页，让顾客在手机上看清产品、了解口碑与售后，顺畅下单。">
 <style>
 @font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;src:url(assets/fonts/sans-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";font-weight:500;font-style:normal;src:url(assets/fonts/sans-500-normal.woff2) format("woff2");font-display:swap}
@@ -135,6 +135,7 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .ba-arrow:hover{background:var(--plaster)}
 .ba-ind{padding:7px 18px;border:var(--border);border-radius:999px;background:var(--ivory);font-size:13px;font-weight:600}
 
+.compare-stack,.compare-toggle{display:none}
 .mob-view-sw{
   display:none;align-items:center;gap:4px;padding:4px;
   border:var(--border);border-radius:999px;background:var(--ivory);
@@ -173,12 +174,17 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .phone-frame.after-frame{background:var(--ivory);border-width:1.5px}
 
 /* Left phone (Slide 1): left number rail so pins NEVER cover screenshot text */
-.before-canvas{position:relative;width:100%;height:100%;background:#fff;padding-left:28px}
-.before-stage{position:relative;width:100%;height:100%;background:#fff}
-.phone-raw{width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(.68) contrast(.97) brightness(.98)}
+/* Keep annotations relative to the full 780 × 1688 capture, including its bottom edge. */
+.before-canvas{height:100%;display:flex;flex-direction:column}
+.before-stage{position:relative;margin-left:28px;aspect-ratio:780/1688;flex:none}
+.phone-raw{width:100%;height:100%}
+.before-note{
+  flex:1;display:grid;place-items:center;background:var(--vermilion);color:#fff;
+  font-size:12px;font-weight:600;line-height:1.3;text-align:center
+}
 .ann-box{
-  position:absolute;border:1.8px dashed var(--vermilion);border-radius:5px;
-  background:rgba(194,58,31,.05);transition:background .18s, box-shadow .18s, border-style .18s;
+  position:absolute;border:1px dashed rgba(194,58,31,.65);border-radius:5px;
+  background:transparent;transition:background .18s, box-shadow .18s, border-style .18s;
   pointer-events:none;
 }
 .ann-box.active{border-style:solid;background:rgba(194,58,31,.15);box-shadow:0 0 0 3px rgba(194,58,31,.2)}
@@ -187,11 +193,12 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
   background:var(--vermilion);color:#fff;font-size:11px;font-weight:700;
   display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.22);
 }
-.ann-1{top:9.5%;left:2%;right:2.5%;height:56%}
+.ann-1{top:9.5%;left:1%;right:1%;height:62%}
 .ann-1 .ann-pin{top:10px;transform:none}
-.ann-2{top:79.2%;left:1.5%;right:4%;height:4.4%}
-.ann-3{top:85.2%;left:1.5%;right:4%;height:4.8%}
-.ann-4{bottom:0.8%;left:1.5%;right:2%;height:7.8%}
+.ann-2{top:79.5%;left:1%;right:12%;height:4.5%}
+.ann-3{top:85%;left:1%;right:1%;height:7%}
+.ann-4{bottom:0;left:1%;right:1%;height:7.8%;border:3px solid var(--vermilion);border-radius:4px 4px 0 0}
+.ann-4 .ann-pin{left:-28px}
 
 /* Right phone: FULL-COLOR REDESIGN */
 .re-ui{height:100%;display:flex;flex-direction:column;background:var(--ivory);color:var(--ink);text-align:left}
@@ -240,6 +247,21 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .re-price{font-size:17px;font-weight:700;white-space:nowrap;flex:none}
 .re-desc{font-size:11.5px;color:var(--ink-2);margin:2px 0 0;line-height:1.35}
 
+#slide-1 .re-nav{padding-top:16px}
+#slide-1 .re-hero-tag{font-size:10px;letter-spacing:.02em}
+#slide-1 .re-title{font-size:24px}
+#slide-1 .re-desc{font-size:12px;margin-top:5px;text-wrap:balance}
+#slide-1 .re-thumb{min-height:32px;font-size:12px}
+#slide-1 .re-review-card{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:600}
+#slide-1 .re-rev-stars{font-size:18px;line-height:1;color:#975009}
+#slide-1 .re-trust-bar{grid-template-columns:1fr 1fr;padding:10px 0;gap:0;font-size:12px}
+#slide-1 .re-trust-bar small{display:block;font-size:10.5px;font-weight:500}
+#slide-1 .re-trust-bar a+a{border-left:1px solid rgba(37,76,60,.35)}
+#slide-1 .re-body a:hover{text-decoration:underline;text-underline-offset:3px}
+#slide-1 .re-bopt strong span{font-size:12px;color:var(--ink)}
+#slide-1 .re-cta{background:var(--sage-deep);box-shadow:2px 2px 0 var(--ink);min-height:46px;font-size:15px}
+#slide-1 .re-cta:hover{background:var(--ink)}
+
 /* ② Buyer Review Card inside redesigned phone */
 .re-review-card{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;
@@ -279,7 +301,6 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .re-size-lbl span:last-child{font-weight:500;color:var(--muted)}
 
 .re-cta-wrap{position:relative}
-.re-offer-line{text-align:center;font-size:10.5px;font-weight:600;color:var(--vermilion);margin-bottom:5px}
 .re-cta{
   width:100%;min-height:42px;border-radius:6px;border:var(--border);
   background:var(--ink);color:var(--bone);font-size:13px;font-weight:600;
@@ -569,6 +590,8 @@ footer{background:var(--bone)}
   .hero-grid,.bento-grid,.b-full,.micro-grid,.mission-grid,.ft-grid,.slice-grid{grid-template-columns:1fr}
   .slice-item{border-right:0;padding-right:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
   .slice-item:last-child{border-bottom:0;padding-bottom:0}
+  .compare-pair{display:none}
+  .compare-stack{display:inline}
   .ba-pair-wrap{grid-template-columns:1fr;gap:18px}
   .ba-arrow-mid{flex-direction:row;margin:0 auto;padding:8px 18px}
   .diff-table{grid-template-columns:repeat(2,1fr)}
@@ -588,7 +611,11 @@ footer{background:var(--bone)}
   .hs-card img{height:206px}
   .phone-frame{max-width:100%}
   /* Mobile Original / Redesign single-phone switch */
-  .mob-view-sw{display:inline-flex}
+  .compare-stack{display:none}
+  .compare-toggle{display:inline}
+  .mob-view-sw{display:flex}
+  #slide-1 .phone-frame{max-width:352px}
+  #slide-1 .after-frame{min-height:680px}
   .ba-arrow-mid{display:none}
   .ba-pair-wrap[data-mob-view="after"] .phone-col[data-side="before"]{display:none}
   .ba-pair-wrap[data-mob-view="before"] .phone-col[data-side="after"]{display:none}
@@ -745,8 +772,18 @@ footer{background:var(--bone)}
         <span class="zh">同样的商品，换一种讲法，路就顺了。</span>
       </h2>
       <p class="sec-sub">
-        <span class="en">Shoppers decide in seconds on a phone. Left: the original mobile page. Right: SLATE’s reimagined storefront concept (select 1–4 below to compare).</span>
-        <span class="zh">顾客在手机上只停留几秒。左屏是页面原有排法，右屏是我们重塑后的商品页体验（点选下方 1–4 可对照两侧）。</span>
+        <span class="compare-pair">
+          <span class="en">Original on the left, SLATE’s concept on the right. Select 1–4 below to compare the details.</span>
+          <span class="zh">左边是原版，右边是 SLATE 的重塑方案。点下方 1–4，对照四处变化。</span>
+        </span>
+        <span class="compare-stack">
+          <span class="en">Scroll from the original to SLATE’s concept. Select 1–4 below to compare the details.</span>
+          <span class="zh">先看原版，往下滑看 SLATE 的重塑方案。点下方 1–4，对照四处变化。</span>
+        </span>
+        <span class="compare-toggle">
+          <span class="en">Tap Original or Redesign to switch views. Explore the four changes below.</span>
+          <span class="zh">点「看改前」或「看改后」切换画面。往下滑，看四处变化。</span>
+        </span>
       </p>
     </div>
 
@@ -782,6 +819,7 @@ footer{background:var(--bone)}
                 <div class="ann-box ann-3" data-hl="s1-3"><span class="ann-pin">3</span></div>
                 <div class="ann-box ann-4" data-hl="s1-4"><span class="ann-pin">4</span></div>
               </div>
+              <div class="before-note"><span class="en">↑ The promo blocks both purchase buttons</span><span class="zh">↑ 优惠条挡住了两个购买按钮</span></div>
             </div>
           </div>
         </div>
@@ -801,7 +839,7 @@ footer{background:var(--bone)}
               </div>
               <div class="re-hero re-zone" data-hl="s1-1">
                 <img class="re-hero-img" id="rig-main-img" src="assets/study01-product.png" alt="RigStrip suction cup locking gear rack with keys" loading="lazy">
-                <span class="re-hero-tag"><span class="en">LOCKING SUCTION MOUNT · KEYS INCLUDED</span><span class="zh">带锁真空吸盘 · 随附钥匙</span></span>
+                <span class="re-hero-tag"><span class="en">KEYED RELEASE</span><span class="zh">钥匙解锁</span></span>
                 <div class="re-inset" id="rig-inset" title="Lock & suction pump detail">
                   <img src="assets/study01-mount-crop.png" alt="RigStrip keyed lock and suction cup detail" loading="lazy">
                 </div>
@@ -816,24 +854,21 @@ footer{background:var(--bone)}
                     <div class="re-title">RigStrip | Suction Cup</div>
                     <div class="re-price" id="rig-price">$89.95</div>
                   </div>
-                  <p class="re-desc"><span class="en">Keyed suction mount that holds rods and skis on smooth glass or vehicle panels.</span><span class="zh">带锁真空吸盘挂架，稳固吸附于平滑车窗与车身，随手固定钓竿与雪板。</span></p>
+                  <p class="re-desc"><span class="en">Rest skis or rods against your parked car. Locks onto smooth glass or body panels.</span><span class="zh">吸盘锁在平滑的车窗或车身上。停车后，雪板和钓竿都有地方靠。</span></p>
                 </div>
 
-                <div class="re-review-card re-zone" data-hl="s1-2">
-                  <div class="re-rev-top">
-                    <span class="re-rev-stars">★★★★★ 4.9 out of 5</span>
-                    <span class="re-rev-badge"><span class="en">Read reviews</span><span class="zh">查看评价</span></span>
-                  </div>
-                  <p class="re-rev-quote">
-                    <span class="en">4.9 out of 5 · Read reviews — surface verified owner notes on grip and paint safety right below the headline.</span>
-                    <span class="zh">原页面评分 4.9 / 5 · 查看评价——把真实买家的稳固度与车漆保护反馈前置到标题下方。</span>
-                  </p>
-                </div>
+                <a class="re-review-card re-zone" data-hl="s1-2" href="https://www.rigstrips.com/products/rigstrip-suction-cup#fulfilled-reviews-all" target="_blank" rel="noopener noreferrer">
+                  <span class="re-rev-stars">★ 4.9 / 5</span>
+                  <span class="en">Reviews on RigStrips ↗</span><span class="zh">去品牌官网看评价 ↗</span>
+                </a>
 
                 <div class="re-trust-bar re-zone" data-hl="s1-3">
-                  <span>✓ <span class="en">Shipping &amp; returns</span><span class="zh">配送与退换</span></span>
-                  <span>✓ <span class="en">Keyed lock</span><span class="zh">含锁扣钥匙</span></span>
-                  <span>✓ <span class="en">Surface fit</span><span class="zh">适用表面</span></span>
+                  <a href="https://www.rigstrips.com/policies/shipping-policy" target="_blank" rel="noopener noreferrer">
+                    <span class="en">Free shipping ↗<small>US &amp; Canada · Ground</small></span><span class="zh">美加免运费 ↗<small>标准陆运</small></span>
+                  </a>
+                  <a href="https://www.rigstrips.com/policies/refund-policy" target="_blank" rel="noopener noreferrer">
+                    <span class="en">30-day returns ↗<small>Unused, original packaging</small></span><span class="zh">签收后 30 天可退 ↗<small>未安装、未使用，保留原包装</small></span>
+                  </a>
                 </div>
 
                 <div class="re-bundles" id="rig-packs">
@@ -848,7 +883,6 @@ footer{background:var(--bone)}
                 </div>
 
                 <div class="re-cta-wrap re-zone" data-hl="s1-4">
-                  <div class="re-offer-line"><span class="en">Get 15% off</span><span class="zh">领 15% 优惠 · 不遮挡加购键</span></div>
                   <button class="re-cta" id="rig-add"><span class="en">Add to Cart · $89.95</span><span class="zh">加入购物袋 · $89.95</span></button>
                   <div class="re-toast" id="rig-toast" role="status"></div>
                 </div>
@@ -861,23 +895,23 @@ footer{background:var(--bone)}
       <div class="diff-table">
         <button type="button" class="diff-card" data-hl-trigger="s1-1">
           <div class="diff-head"><span class="diff-num">1</span><span class="en">Hardware Clarity</span><span class="zh">看清本体与锁扣</span></div>
-          <p class="diff-before"><span class="en">Before: Single cutout fills the fold with empty white space around it.</span><span class="zh">改前：单张白底图占去大半屏，细节与结构交代偏少。</span></p>
-          <p class="diff-after"><span class="en">After: Full RigStrip paired with a lock-and-mount close-up and quick toggle.</span><span class="zh">改后：挂架全貌配锁扣吸盘近景，两视角顺手切换不重复。</span></p>
+          <p class="diff-before"><span class="en">Before: The first photo leaves a large gap above the product name.</span><span class="zh">改前：主图下方留白太多，商品名被推到屏幕下方。</span></p>
+          <p class="diff-after"><span class="en">After: See the full mount, then tap for a close-up of the lock.</span><span class="zh">改后：先看挂架全貌，点一下就能看清锁扣。</span></p>
         </button>
         <button type="button" class="diff-card" data-hl-trigger="s1-2">
           <div class="diff-head"><span class="diff-num">2</span><span class="en">Review Placement</span><span class="zh">口碑入口前置</span></div>
-          <p class="diff-before"><span class="en">Before: Only a bare 4.9 rating link with no context next to the pitch.</span><span class="zh">改前：只有一行干巴巴的 4.9 评分链接，看不出买家在意什么。</span></p>
-          <p class="diff-after"><span class="en">After: Brings “4.9 out of 5 · Read reviews” into a calm proof slot below the title.</span><span class="zh">改后：把“4.9 / 5 · 查看评价”做成清晰卡片，紧接卖点下方。</span></p>
+          <p class="diff-before"><span class="en">Before: The rating sits near the bottom of the screen.</span><span class="zh">改前：评分挤在屏幕下方。</span></p>
+          <p class="diff-after"><span class="en">After: The 4.9 rating and a link to RigStrips reviews sit just below the product details.</span><span class="zh">改后：商品介绍下方就能看到 4.9 分，点开可到品牌官网查看评价。</span></p>
         </button>
         <button type="button" class="diff-card" data-hl-trigger="s1-3">
           <div class="diff-head"><span class="diff-num">3</span><span class="en">Key Buying Info</span><span class="zh">关键顾虑前置</span></div>
-          <p class="diff-before"><span class="en">Before: Shipping, returns, and surface fit sit further down the page.</span><span class="zh">改前：配送退换、锁具配件与适用表面藏在下方，新客需要自己找。</span></p>
-          <p class="diff-after"><span class="en">After: Shipping &amp; returns, keyed lock, and surface fit sit right above quantity.</span><span class="zh">改后：配送退换、含锁钥匙与适用表面一字排开在选数量上方。</span></p>
+          <p class="diff-before"><span class="en">Before: The price is visible, but shipping and returns are out of sight.</span><span class="zh">改前：能看到价格，却看不到运费和退货条件。</span></p>
+          <p class="diff-after"><span class="en">After: Check shipping costs and return conditions before choosing a quantity.</span><span class="zh">改后：选数量前，就能看清哪里包邮、什么条件能退。</span></p>
         </button>
         <button type="button" class="diff-card" data-hl-trigger="s1-4">
-          <div class="diff-head"><span class="diff-num">4</span><span class="en">Unblocked Checkout</span><span class="zh">加购不再被挡</span></div>
-          <p class="diff-before"><span class="en">Before: The orange “Get 15% off” bar sits right over the lower purchase buttons.</span><span class="zh">改前：底部橙色 15% 优惠条直接压住购买按钮，打断下单动作。</span></p>
-          <p class="diff-after"><span class="en">After: “Get 15% off” rests quietly above quantity and a clear Add to Cart button.</span><span class="zh">改后：15% 优惠收成轻提示放在上方，数量与加购键一目了然。</span></p>
+          <div class="diff-head"><span class="diff-num">4</span><span class="en">Clear Add to Cart</span><span class="zh">加购不再被挡</span></div>
+          <p class="diff-before"><span class="en">Before: The orange promo overlaps both purchase buttons.</span><span class="zh">改前：橙色优惠条压住了两个购买按钮。</span></p>
+          <p class="diff-after"><span class="en">After: A single, unobstructed button shows the total for the selected quantity.</span><span class="zh">改后：加购按钮完整露出，选几只就显示几只的总价。</span></p>
         </button>
       </div>
     </div>
@@ -1011,8 +1045,8 @@ footer{background:var(--bone)}
       <button class="ba-arrow" id="next-slide" data-slide-next aria-label="Next comparison">→</button>
     </div>
     <p class="ba-foot">
-      <span class="en">Study 01 is an independent concept based on a public mobile page (Dec 2026); SLATE is unaffiliated with RigStrips. Study 02 is a studio specimen. Policy and review slots are illustrative layouts.</span>
-      <span class="zh">研究 01 是基于 2026 年 12 月公开手机页面所做的独立概念重塑，非客户委托；研究 02 为工作室样张。评价与政策槽位为版式示意，页内交互不会产生订单。</span>
+      <span class="en">Study 01 is an independent concept based on a public page (Dec 2026), unaffiliated with RigStrips. Rating and unit price come from the capture. Study 02 is a studio sample with illustrative reviews and policies. Neither demo places orders.</span>
+      <span class="zh">研究 01 是基于 2026 年 12 月公开手机页面所做的独立概念重塑，非客户委托。评分和单价取自原截图。研究 02 为工作室样张，评价与政策仅作示意。两组演示均不会产生订单。</span>
     </p>
   </div>
 </section>
