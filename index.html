@@ -498,8 +498,10 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .mission-sec{padding:76px 0 80px;background:var(--ivory)}
 .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:56px}
 .mission-grid p{font-size:16px;color:var(--ink-2);line-height:1.65;margin:0 0 14px;max-width:48ch}
-.mission-visual{border:var(--border);border-radius:10px;background:var(--plaster);padding:14px;box-shadow:5px 5px 0 var(--ink);display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
-.mission-visual img{width:100%;height:244px;object-fit:cover;border:var(--border);border-radius:6px}
+.mission-visual{width:100%;max-width:484px;margin:0;justify-self:center;border:var(--border);border-radius:10px;background:var(--plaster);padding:14px;box-shadow:5px 5px 0 var(--ink)}
+.mission-visual img{width:100%;height:auto;border:var(--border);border-radius:6px}
+.mission-visual figcaption{margin-top:10px;font-size:13px;color:var(--ink-2)}
+.mission-visual strong{font-weight:600;color:var(--ink)}
 
 .snap-grid{display:grid;grid-template-columns:repeat(5, 1fr);gap:14px}
 .snap-card{
@@ -544,7 +546,8 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
   padding:8px 14px;border-top:1px dashed var(--line);font-size:12.5px;
   color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
 }
-.draft-sign b{font-weight:600;color:var(--ink)}
+.draft-sign b{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.draft-sign img{border-radius:50%;border:var(--border)}
 
 .warm-cta-sub{font-size:13px;font-weight:600;color:var(--ink-2)}
 
@@ -607,7 +610,7 @@ footer{background:var(--bone)}
   .hero{padding:34px 0 44px}
   .hero-lead{font-size:16px}
   .slice-item{flex-direction:column;gap:4px}
-  .hs-collage,.mission-visual,.b-img-pair,.cat-strip,.rules-4,.diff-table{grid-template-columns:1fr}
+  .hs-collage,.b-img-pair,.cat-strip,.rules-4,.diff-table{grid-template-columns:1fr}
   .hs-card img{height:206px}
   .phone-frame{max-width:100%}
   /* Mobile Original / Redesign single-phone switch */
@@ -1353,10 +1356,10 @@ footer{background:var(--bone)}
         </p>
         <a class="btn btn-ivory" href="#compare"><span class="en">Revisit Before &amp; After ↑</span><span class="zh">再看改前改后 ↑</span></a>
       </div>
-      <div class="mission-visual">
-        <img src="assets/studio-craft.jpg" alt="Minimalist black pottery and tactile textile craft" loading="lazy">
-        <img src="assets/case-3c.jpg" alt="Architectural consumer hardware detail" loading="lazy">
-      </div>
+      <figure class="mission-visual">
+        <img src="assets/runqi-studio.webp" width="960" height="960" alt="Runqi at his desk, looking at his laptop" loading="lazy" decoding="async">
+        <figcaption><strong>Runqi</strong> · <span class="en">Founder, SLATE Studio</span><span class="zh">SLATE Studio 创始人</span></figcaption>
+      </figure>
     </div>
 
     <div class="snap-grid">
@@ -1425,7 +1428,7 @@ footer{background:var(--bone)}
       </div>
       <div class="draft-sign">
         <span><span class="en">Arrived from our email? Just hit reply — same inbox.</span><span class="zh">如果是从我们的邮件点进来的，直接回复原邮件即可。</span></span>
-        <b><span class="en">— Runqi, founder</span><span class="zh">— Runqi，创始人</span></b>
+        <b><img src="assets/runqi-avatar.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span class="en">— Runqi, founder</span><span class="zh">— Runqi，创始人</span></b>
       </div>
     </div>
 
