@@ -1409,7 +1409,7 @@ footer{background:var(--bone)}
       <span class="zh">第一封回信不报价，只告诉你我看到的 2–3 处具体问题；如果不合适也会直说。随手附一张最别扭的手机截图，判断更准。</span>
     </p>
     <div class="cta-mail-row">
-      <a class="btn btn-primary" id="mailto-main" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com ↗</a>
+      <a class="btn btn-primary" id="mailto-main" href="mailto:runqi@byslatestudio.com">runqi@byslatestudio.com ↗</a>
       <button class="btn btn-ivory" id="copy-btn" aria-live="polite"><span class="en">Copy Email</span><span class="zh">复制邮箱</span></button>
     </div>
 
@@ -1417,8 +1417,8 @@ footer{background:var(--bone)}
     <div class="draft-card">
       <div class="draft-head">
         <span>
-          <span class="en">To: <strong>runqishi7@gmail.com</strong> · Subject: <strong>Storefront look — [Brand]</strong></span>
-          <span class="zh">收件人：<strong>runqishi7@gmail.com</strong> · 主题：<strong>店铺页面看一眼 — [品牌名]</strong></span>
+          <span class="en">To: <strong>runqi@byslatestudio.com</strong> · Subject: <strong>Storefront look — [Brand]</strong></span>
+          <span class="zh">收件人：<strong>runqi@byslatestudio.com</strong> · 主题：<strong>店铺页面看一眼 — [品牌名]</strong></span>
         </span>
         <button type="button" class="draft-copy-btn" id="copy-draft-btn" aria-live="polite"><span class="en">Copy draft</span><span class="zh">复制草稿</span></button>
       </div>
@@ -1455,7 +1455,7 @@ footer{background:var(--bone)}
           <span class="zh">为独立消费品牌提供一对一店铺体验与转化设计。深度交流全程在邮件里完成。</span>
         </p>
         <div class="ft-mail-box">
-          <span>runqishi7@gmail.com</span>
+          <span>runqi@byslatestudio.com</span>
           <button class="ft-copy-mini" id="copy-btn-ft"><span class="en">Copy</span><span class="zh">复制</span></button>
         </div>
       </div>
@@ -1483,7 +1483,7 @@ footer{background:var(--bone)}
         </div>
         <div class="ft-col">
           <h4><span class="en">Contact</span><span class="zh">联系</span></h4>
-          <a id="mailto-ft" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com</a>
+          <a id="mailto-ft" href="mailto:runqi@byslatestudio.com">runqi@byslatestudio.com</a>
           <a href="#contact"><span class="en">Direct With Founder</span><span class="zh">创始人一对一</span></a>
         </div>
       </div>
@@ -1515,7 +1515,7 @@ function mailtoHref(zh){
   const body = zh
     ? '店铺链接：\n最让我别扭的一处（或顾客常问的问题）：\n'
     : 'Store link: \nThe one thing that feels off (or what customers often ask): \n';
-  return 'mailto:runqishi7@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  return 'mailto:runqi@byslatestudio.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
 function updateMailtoLinks(){
   const href = mailtoHref(isZh);
@@ -1732,12 +1732,12 @@ async function copyText(text, btn, okEn, okZh){
   btn.textContent = ok ? (isZh ? okZh : okEn) : text;
   setTimeout(() => { btn.innerHTML = orig; }, 2200);
 }
-$('copy-btn').onclick = () => copyText('runqishi7@gmail.com', $('copy-btn'), 'Copied ✓', '已复制 ✓');
-$('copy-btn-ft').onclick = () => copyText('runqishi7@gmail.com', $('copy-btn-ft'), 'Copied ✓', '已复制 ✓');
+$('copy-btn').onclick = () => copyText('runqi@byslatestudio.com', $('copy-btn'), 'Copied ✓', '已复制 ✓');
+$('copy-btn-ft').onclick = () => copyText('runqi@byslatestudio.com', $('copy-btn-ft'), 'Copied ✓', '已复制 ✓');
 $('copy-draft-btn').onclick = () => {
   const draft = isZh
-    ? '收件人：runqishi7@gmail.com\n主题：店铺页面看一眼 — [品牌名]\n\n1. 店铺链接：\n2. 最让我别扭的一处（或顾客常问的问题）：\n'
-    : 'To: runqishi7@gmail.com\nSubject: Storefront look — [Brand]\n\n1. Store link: \n2. The one thing that feels off (or what customers often ask): \n';
+    ? '收件人：runqi@byslatestudio.com\n主题：店铺页面看一眼 — [品牌名]\n\n1. 店铺链接：\n2. 最让我别扭的一处（或顾客常问的问题）：\n'
+    : 'To: runqi@byslatestudio.com\nSubject: Storefront look — [Brand]\n\n1. Store link: \n2. The one thing that feels off (or what customers often ask): \n';
   copyText(draft, $('copy-draft-btn'), 'Draft copied ✓', '草稿已复制 ✓');
 };
 
