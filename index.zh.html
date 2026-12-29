@@ -113,7 +113,7 @@ h1 em{color:var(--vermilion);font-style:italic;white-space:nowrap}
 .mq-track{display:flex;width:max-content;gap:40px;animation:marquee 40s linear infinite}
 .mq-wrap:hover .mq-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
 .mq-item{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .mq-brand{font:400 27px/1.1 var(--serif);letter-spacing:-.01em}
 :lang(zh-CN) .mq-brand{font-size:22px}
@@ -128,12 +128,11 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .sec-sub{font-size:16.5px;color:var(--ink-2);margin:0;line-height:1.55}
 
 /* Top compact slide switcher + mobile Original/Redesign toggle */
-.ba-top-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.ba-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
-.ba-controls.ba-controls-top{margin-top:0}
-.ba-arrow{width:40px;height:40px;border-radius:50%;border:var(--border);background:var(--ivory);display:grid;place-items:center;font-size:17px;box-shadow:2px 2px 0 var(--ink);transition:background .12s}
-.ba-arrow:hover{background:var(--plaster)}
-.ba-ind{padding:7px 18px;border:var(--border);border-radius:999px;background:var(--ivory);font-size:13px;font-weight:600}
+.ba-top-bar{display:flex;justify-content:center;gap:10px;margin:0 auto 20px}
+.study-tab{background:var(--ivory);color:var(--ink-2);border:var(--border);border-radius:8px;min-height:46px;padding:10px 20px;font-size:14px;font-weight:600;line-height:1.35}
+.study-tab:hover{background:var(--plaster)}
+.study-tab[aria-pressed="true"]{background:var(--warm);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.study-tab small{font:inherit;white-space:nowrap}
 
 .compare-stack,.compare-toggle{display:none}
 .mob-view-sw{
@@ -142,7 +141,7 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
   margin:0 auto 18px;width:fit-content;box-shadow:2px 2px 0 var(--ink);
 }
 .mob-view-sw button{
-  min-height:36px;padding:0 16px;border-radius:999px;
+  min-height:44px;padding:0 16px;border-radius:999px;
   font-size:13px;font-weight:600;color:var(--ink-2);transition:background .15s, color .15s;
 }
 .mob-view-sw button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
@@ -402,23 +401,12 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .b-img-pair .b-img img{height:196px}
 .b-quote-bar{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600}
 
-/* BAND 8: 3-Col Micro-Feature Bar */
-.micro-band{border-top:var(--border);border-bottom:var(--border);background:var(--warm);padding:34px 0}
-.micro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
-.micro-ico{width:30px;height:30px;margin:0 auto 10px;color:var(--vermilion)}
-.micro-item strong{display:block;font:400 22px/1.2 var(--serif);margin-bottom:5px}
-:lang(zh-CN) .micro-item strong{font-size:19px}
-.micro-item span{font-size:13px;color:var(--ink-2);display:block;max-width:30ch;margin:0 auto}
-
 /* 50-Brand & Factory Wall */
 .partners-sec{padding:76px 0 78px;background:var(--bone)}
 .partners-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .partners-head h2{margin-bottom:6px}
 .wall-currency-note{margin:6px 0 0;font-size:13px;color:var(--ink-2)}
-.big-badge{display:inline-flex;align-items:center;gap:12px;padding:11px 18px;border:var(--border);border-radius:8px;background:var(--ivory);box-shadow:3px 3px 0 var(--ink)}
-.big-badge b{font:400 42px/1 var(--serif);color:var(--vermilion)}
-.big-badge div{font-size:12.5px;line-height:1.35;font-weight:600}
-.big-badge small{display:block;font-weight:400;color:var(--muted)}
+.wall-more{display:none}
 
 .cat-strip{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;margin-bottom:20px;align-items:stretch}
 .cs-btn{
@@ -498,8 +486,8 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
 .mission-sec{padding:76px 0 80px;background:var(--ivory)}
 .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:56px}
 .mission-grid p{font-size:16px;color:var(--ink-2);line-height:1.65;margin:0 0 14px;max-width:48ch}
-.mission-visual{width:100%;max-width:484px;margin:0;justify-self:center;border:var(--border);border-radius:10px;background:var(--plaster);padding:14px;box-shadow:5px 5px 0 var(--ink)}
-.mission-visual img{width:100%;height:auto;border:var(--border);border-radius:6px}
+.mission-visual{width:100%;max-width:420px;margin:0;justify-self:center;border:var(--border);border-radius:10px;background:var(--bone);padding:10px 10px 12px;box-shadow:4px 4px 0 var(--ink)}
+.mission-visual img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(21,21,20,.08);border-radius:6px}
 .mission-visual figcaption{margin-top:10px;font-size:13px;color:var(--ink-2)}
 .mission-visual strong{font-weight:600;color:var(--ink)}
 
@@ -547,18 +535,17 @@ h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:
   color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
 }
 .draft-sign b{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
-.draft-sign img{border-radius:50%;border:var(--border)}
+.draft-sign img{width:40px;height:40px;object-fit:cover;border-radius:50%;border:1.5px solid var(--ink)}
 
 .warm-cta-sub{font-size:13px;font-weight:600;color:var(--ink-2)}
 
-/* BAND 12B: Oddit 3-Row Alternating Ribbon */
+/* Single value ribbon */
 .ribbon-band{border-top:var(--border);border-bottom:var(--border);background:var(--ivory);overflow:hidden}
-.rb-row{padding:13px 0;border-bottom:1px solid var(--line);overflow:hidden}
-.rb-row:last-child{border-bottom:0}
-.rb-track{display:flex;width:max-content;gap:36px;animation:marquee 32s linear infinite}
-.rb-rev{animation:marqueeRev 36s linear infinite}
+.rb-row{height:46px;display:flex;align-items:center;overflow:hidden}
+.rb-track{display:flex;flex:none;width:max-content;gap:36px;padding-right:36px;animation:marquee 44s linear infinite}
+
 .ribbon-band:hover .rb-track{animation-play-state:paused}
-.rb-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:400 23px/1.1 var(--serif)}
+.rb-item{display:inline-flex;flex:none;align-items:center;gap:10px;white-space:nowrap;font:400 23px/1.1 var(--serif)}
 :lang(zh-CN) .rb-item{font-size:19px}
 .rb-dot{color:var(--vermilion);font-style:normal;font-size:14px}
 
@@ -590,7 +577,7 @@ footer{background:var(--bone)}
   .pill-nav{display:none}
   .pill-nav.open{display:flex;flex-direction:column;gap:14px;position:absolute;top:72px;left:16px;right:16px;border-radius:12px;padding:20px;box-shadow:5px 5px 0 var(--ink)}
   .menu-btn{display:inline-flex;align-items:center}
-  .hero-grid,.bento-grid,.b-full,.micro-grid,.mission-grid,.ft-grid,.slice-grid{grid-template-columns:1fr}
+  .hero-grid,.bento-grid,.b-full,.mission-grid,.ft-grid,.slice-grid{grid-template-columns:1fr}
   .slice-item{border-right:0;padding-right:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
   .slice-item:last-child{border-bottom:0;padding-bottom:0}
   .compare-pair{display:none}
@@ -610,20 +597,40 @@ footer{background:var(--bone)}
   .hero{padding:34px 0 44px}
   .hero-lead{font-size:16px}
   .slice-item{flex-direction:column;gap:4px}
-  .hs-collage,.b-img-pair,.cat-strip,.rules-4,.diff-table{grid-template-columns:1fr}
+  .hs-collage,.b-img-pair,.rules-4,.diff-table{grid-template-columns:1fr}
   .hs-card img{height:206px}
   .phone-frame{max-width:100%}
   /* Mobile Original / Redesign single-phone switch */
   .compare-stack{display:none}
   .compare-toggle{display:inline}
-  .mob-view-sw{display:flex}
+  .ba-top-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px;margin-bottom:14px}
+  .study-tab{padding:8px 2px;font-size:clamp(12px,3.4vw,14px)}
+  .study-tab small{display:block;font-weight:400;font-size:12px}
+  .mob-view-sw{display:flex;width:100%;max-width:352px}
+  .mob-view-sw button{flex:1;min-width:0;padding:0 3px;font-size:clamp(12px,3.35vw,13px)}
+  .partners-sec{padding:48px 0}
+  .cat-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  .cs-btn{gap:7px;padding:6px;height:auto;min-height:66px}
+  .cs-thumb{width:44px;height:44px}
+  .cs-info{min-width:0}
+  .cs-num{font-size:19px}
+  .cs-lbl{font-size:12px;overflow-wrap:anywhere}
+  .cs-sub,.roster-inspector{display:none}
+  .cs-all{height:44px}
+  .wall-group-bar{letter-spacing:.02em;font-size:11px;gap:8px;padding:7px 9px}
+  .wall-group-bar>span:last-child{text-align:right}
+  .partners-sec:not(.expanded) .compact-grid .pc:nth-child(n+7){display:none}
+  .wall-more{display:block;margin:16px auto 0;min-height:46px;width:100%;border:var(--border);background:var(--ivory);box-shadow:2px 2px 0 var(--ink);border-radius:8px;padding:8px;font-size:13px;font-weight:600}
+  .wall-more[aria-expanded="false"] .when-open,.wall-more[aria-expanded="true"] .when-closed{display:none}
+  .compact-grid .pc{min-width:0;min-height:70px}
+  .pc-name{max-width:100%}
   #slide-1 .phone-frame{max-width:352px}
   #slide-1 .after-frame{min-height:680px}
   .ba-arrow-mid{display:none}
   .ba-pair-wrap[data-mob-view="after"] .phone-col[data-side="before"]{display:none}
   .ba-pair-wrap[data-mob-view="before"] .phone-col[data-side="after"]{display:none}
   .snap-grid{grid-template-columns:1fr;row-gap:24px}
-  .compact-grid{grid-template-columns:repeat(2,1fr)}
+  .compact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* In-place expand for tapped tile on mobile */
   .pc.mob-open{grid-column:1 / -1;background:var(--warm);box-shadow:inset 0 0 0 1.5px var(--ink);padding:11px 12px}
   .pc.mob-open .pc-name{white-space:normal}
@@ -658,9 +665,9 @@ footer{background:var(--bone)}
     <a class="logo" href="#top">SLATE</a>
     <nav class="pill-nav" id="nav">
       <a href="#compare"><span class="en">Before &amp; After</span><span class="zh">改前改后</span></a>
-      <a href="#services"><span class="en">What We Do</span><span class="zh">我们做什么</span></a>
+      <a href="#services"><span class="en">What I Do</span><span class="zh">我做什么</span></a>
       <a href="#partners"><span class="en">Track Record</span><span class="zh">实战履历</span></a>
-      <a href="#edge"><span class="en">Our Edge</span><span class="zh">我们的底气</span></a>
+      <a href="#edge"><span class="en">My Edge</span><span class="zh">我的底气</span></a>
     </nav>
     <div class="hdr-right">
       <div class="lang-sw">
@@ -684,11 +691,11 @@ footer{background:var(--bone)}
       </div>
       <h1>
         <span class="en">A Sharper Storefront For The Traffic <em>You Paid For.</em></span>
-        <span class="zh">点击，是你买来的。<br>接下来的三秒，<br>我们让它<em>算数。</em></span>
+        <span class="zh">点击，是你买来的。<br>接下来的三秒，<br>我让它<em>算数。</em></span>
       </h1>
       <p class="hero-lead">
-        <span class="en">1-on-1 product page and mobile checkout design for independent consumer brands — so the traffic you paid for lands on a page built to earn the order.</span>
-        <span class="zh">为独立消费品牌重塑商品页与手机下单体验——让你买来的流量，落在配得上它的页面上。</span>
+        <span class="en">1-on-1 product page and mobile checkout redesigns for independent Shopify brands — clearing the mobile friction that quietly costs you orders.</span>
+        <span class="zh">为独立消费品牌一对一重塑商品页与手机下单体验——扫清手机端悄悄流失订单的体验阻力。</span>
       </p>
       <div class="hero-acts">
         <a class="btn btn-primary" href="#compare"><span class="en">See Before &amp; After ↓</span><span class="zh">看改前改后 ↓</span></a>
@@ -720,7 +727,7 @@ footer{background:var(--bone)}
           <div class="hs-stat">
             <b>50+</b>
             <p>
-              <span class="en">Retail brands and source factories we have worked directly with across CNY 1M–3M/yr scale.</span>
+              <span class="en">Retail brands and source factories I’ve worked with directly. CNY 1M–3M/yr, ~US$140k–$420k.</span>
               <span class="zh">一线参与过的零售品牌与源头工厂，均跑出百万级年销规模。</span>
             </p>
           </div>
@@ -771,7 +778,7 @@ footer{background:var(--bone)}
     <div class="sec-head">
       <div class="eyebrow"><span class="en">BEFORE &amp; AFTER · TWO MOBILE STUDIES</span><span class="zh">改前与改后 · 移动端体验重塑</span></div>
       <h2>
-        <span class="en">Clearer Story. Real Proof. Calm Policies. Effortless Checkout.</span>
+        <span class="en">Clearer Product. Upfront Policies. Unblocked Checkout.</span>
         <span class="zh">同样的商品，换一种讲法，路就顺了。</span>
       </h2>
       <p class="sec-sub">
@@ -784,39 +791,36 @@ footer{background:var(--bone)}
           <span class="zh">先看原版，往下滑看 SLATE 的重塑方案。点下方 1–4，对照四处变化。</span>
         </span>
         <span class="compare-toggle">
-          <span class="en">Tap Original or Redesign to switch views. Explore the four changes below.</span>
-          <span class="zh">点「看改前」或「看改后」切换画面。往下滑，看四处变化。</span>
+          <span class="en">Switch between Original and SLATE Redesign to explore four changes.</span>
+          <span class="zh">点「改前」或「改后」切换画面，往下滑看四处变化。</span>
         </span>
       </p>
     </div>
 
-    <!-- Top slide switcher (keeps slide controls accessible on mobile too) -->
-    <div class="ba-top-bar">
-      <div class="ba-controls ba-controls-top">
-        <button class="ba-arrow" data-slide-prev aria-label="Previous comparison">←</button>
-        <div class="ba-ind" data-slide-ind>
-          <span class="en">01 / 02 · RigStrips (US Store Study)</span>
-          <span class="zh">01 / 02 · RigStrips（美国店铺研究）</span>
-        </div>
-        <button class="ba-arrow" data-slide-next aria-label="Next comparison">→</button>
-      </div>
+    <div class="ba-top-bar" role="group" aria-label="Studies / 对比案例">
+      <button type="button" class="study-tab" data-study="1" aria-pressed="true" aria-controls="slide-1">
+        <span class="en">01 · RigStrips <small>(Hardware)</small></span><span class="zh">01 · RigStrips<small>（户外硬件）</small></span>
+      </button>
+      <button type="button" class="study-tab" data-study="2" aria-pressed="false" aria-controls="slide-2">
+        <span class="en">02 · Field Trouser <small>(Apparel)</small></span><span class="zh">02 · 野外长裤<small>（服饰样张）</small></span>
+      </button>
     </div>
 
     <!-- Mobile-only Original / Redesign switch above one phone -->
     <div class="mob-view-sw" role="group" aria-label="Switch Original or Redesign view">
-      <button type="button" data-mob-btn="before" aria-pressed="false"><span class="en">Original</span><span class="zh">看改前</span></button>
-      <button type="button" data-mob-btn="after" aria-pressed="true"><span class="en">Redesign</span><span class="zh">看改后</span></button>
+      <button type="button" data-mob-btn="before" aria-pressed="true"><span class="en">Original · 4 issues</span><span class="zh">改前 · 4处问题</span></button>
+      <button type="button" data-mob-btn="after" aria-pressed="false"><span class="en">SLATE Redesign</span><span class="zh">改后 · 重塑方案</span></button>
     </div>
 
     <!-- Slide 1: RigStrips -->
     <div id="slide-1">
-      <div class="ba-pair-wrap" data-mob-view="after">
+      <div class="ba-pair-wrap" data-mob-view="before">
         <div class="phone-col" data-side="before">
           <span class="phone-pill pill-before"><span class="en">Original · Captured Dec 2026</span><span class="zh">改前 · 页面原样</span></span>
           <div class="phone-frame before-frame">
             <div class="before-canvas">
               <div class="before-stage">
-                <img class="phone-raw" src="assets/study01-asfound.png" alt="RigStrips original mobile page with promo bar overlapping the lower purchase area" loading="lazy">
+                <img class="phone-raw" src="assets/study01-asfound.png" alt="RigStrips original mobile page with promo bar overlapping the lower purchase area" loading="eager">
                 <div class="ann-box ann-1" data-hl="s1-1"><span class="ann-pin">1</span></div>
                 <div class="ann-box ann-2" data-hl="s1-2"><span class="ann-pin">2</span></div>
                 <div class="ann-box ann-3" data-hl="s1-3"><span class="ann-pin">3</span></div>
@@ -841,10 +845,10 @@ footer{background:var(--bone)}
                 <span id="rig-bag-cnt"><span class="en">Bag (0)</span><span class="zh">购物袋 (0)</span></span>
               </div>
               <div class="re-hero re-zone" data-hl="s1-1">
-                <img class="re-hero-img" id="rig-main-img" src="assets/study01-product.png" alt="RigStrip suction cup locking gear rack with keys" loading="lazy">
+                <img class="re-hero-img" id="rig-main-img" src="assets/study01-product.png" alt="RigStrip suction cup locking gear rack with keys" loading="eager">
                 <span class="re-hero-tag"><span class="en">KEYED RELEASE</span><span class="zh">钥匙解锁</span></span>
                 <div class="re-inset" id="rig-inset" title="Lock & suction pump detail">
-                  <img src="assets/study01-mount-crop.png" alt="RigStrip keyed lock and suction cup detail" loading="lazy">
+                  <img src="assets/study01-mount-crop.png" alt="RigStrip keyed lock and suction cup detail" loading="eager">
                 </div>
               </div>
               <div class="re-thumbs" id="rig-thumbs">
@@ -921,7 +925,7 @@ footer{background:var(--bone)}
 
     <!-- Slide 2: Apparel Specimen -->
     <div id="slide-2" hidden>
-      <div class="ba-pair-wrap" data-mob-view="after">
+      <div class="ba-pair-wrap" data-mob-view="before">
         <div class="phone-col" data-side="before">
           <span class="phone-pill pill-before"><span class="en">Typical template · Studio illustration</span><span class="zh">常见模板排法 · 版式示意</span></span>
           <div class="phone-frame before-frame">
@@ -934,7 +938,7 @@ footer{background:var(--bone)}
                 </span>
               </div>
               <div class="old-img old-zone" data-hl="s2-1">
-                <img src="assets/specimen-trouser.jpg" alt="Standard template crop of field trouser" loading="lazy">
+                <img src="assets/specimen-trouser.jpg" alt="Standard template crop of field trouser" loading="eager">
               </div>
               <div class="old-body">
                 <div>
@@ -966,10 +970,10 @@ footer{background:var(--bone)}
             <div class="re-ui">
               <div class="re-nav"><span>OUTDOOR CO.</span><span id="app-bag-cnt"><span class="en">Bag (0)</span><span class="zh">购物袋 (0)</span></span></div>
               <div class="re-hero dark-bg re-zone" data-hl="s2-1">
-                <img class="re-hero-img cover-mode" src="assets/specimen-trouser.jpg" alt="Olive field trouser worn outdoors" style="object-position:center 35%" loading="lazy">
+                <img class="re-hero-img cover-mode" src="assets/specimen-trouser.jpg" alt="Olive field trouser worn outdoors" style="object-position:center 35%" loading="eager">
                 <span class="re-hero-tag"><span class="en">DRY-WAXED COTTON · 380GSM</span><span class="zh">380g 干蜡棉 · 耐磨挺括</span></span>
                 <div class="re-inset" title="Fabric weave and seam detail">
-                  <img src="assets/trouser-fabric-crop.jpg" alt="Olive twill fabric weave close-up" loading="lazy">
+                  <img src="assets/trouser-fabric-crop.jpg" alt="Olive twill fabric weave close-up" loading="eager">
                 </div>
               </div>
               <div class="re-body">
@@ -982,10 +986,10 @@ footer{background:var(--bone)}
                 </div>
                 <div class="re-review-card re-zone" data-hl="s2-2">
                   <div class="re-rev-top">
-                    <span class="re-rev-stars">★★★★★ 4.9 (312)</span>
+                    <span class="re-rev-stars"><span class="en">Fit guide · Sample</span><span class="zh">选码示意</span></span>
                     <span class="re-rev-badge"><span class="en">Fit: True to size</span><span class="zh">版型：尺码标准</span></span>
                   </div>
-                  <p class="re-rev-quote"><span class="en">“Ordered my usual 32 — structured cloth, comfortable right out of the box.”</span><span class="zh">“按平时尺码选了 32，腰围合身，面料厚实又不僵硬。”</span></p>
+                  <p class="re-rev-quote"><span class="en">Start with your usual waist size. The cut leaves extra room at the knee.</span><span class="zh">按平时腰围选码，膝盖处留出活动余量。</span></p>
                 </div>
                 <div class="re-trust-bar re-zone" data-hl="s2-3">
                   <span>✓ <span class="en">Ships in 2d</span><span class="zh">2 天发货</span></span>
@@ -1022,9 +1026,9 @@ footer{background:var(--bone)}
           <p class="diff-after"><span class="en">After: Full outdoor stance plus a 380gsm fabric close-up inset.</span><span class="zh">改后：上身实景配 380g 干蜡棉近景，一眼看懂厚实感。</span></p>
         </button>
         <button type="button" class="diff-card" data-hl-trigger="s2-2">
-          <div class="diff-head"><span class="diff-num">2</span><span class="en">Fit Feedback</span><span class="zh">先答合不合身</span></div>
+          <div class="diff-head"><span class="diff-num">2</span><span class="en">Fit Guidance</span><span class="zh">先答合不合身</span></div>
           <p class="diff-before"><span class="en">Before: Bare SKU and wash code leave buyers guessing their size.</span><span class="zh">改前：只列货号与洗标，买裤子最怕的合身问题没人答。</span></p>
-          <p class="diff-after"><span class="en">After: Fit review plus model height anchor right above size selection.</span><span class="zh">改后：真实尺码反馈加模特身高参照，直接放在选码上方。</span></p>
+          <p class="diff-after"><span class="en">After: Fit notes and the model’s height sit above the size selector.</span><span class="zh">改后：版型提示加模特身高参照，直接放在选码上方。</span></p>
         </button>
         <button type="button" class="diff-card" data-hl-trigger="s2-3">
           <div class="diff-head"><span class="diff-num">3</span><span class="en">Exchange Terms</span><span class="zh">发货换码前置</span></div>
@@ -1039,17 +1043,9 @@ footer{background:var(--bone)}
       </div>
     </div>
 
-    <div class="ba-controls">
-      <button class="ba-arrow" id="prev-slide" data-slide-prev aria-label="Previous comparison">←</button>
-      <div class="ba-ind" id="slide-ind" data-slide-ind>
-        <span class="en">01 / 02 · RigStrips (US Store Study)</span>
-        <span class="zh">01 / 02 · RigStrips（美国店铺研究）</span>
-      </div>
-      <button class="ba-arrow" id="next-slide" data-slide-next aria-label="Next comparison">→</button>
-    </div>
     <p class="ba-foot">
-      <span class="en">Study 01 is an independent concept based on a public page (Dec 2026), unaffiliated with RigStrips. Rating and unit price come from the capture. Study 02 is a studio sample with illustrative reviews and policies. Neither demo places orders.</span>
-      <span class="zh">研究 01 是基于 2026 年 12 月公开手机页面所做的独立概念重塑，非客户委托。评分和单价取自原截图。研究 02 为工作室样张，评价与政策仅作示意。两组演示均不会产生订单。</span>
+      <span class="en">Study 01 is an independent concept based on a public page (Dec 2026), unaffiliated with RigStrips. Rating and unit price come from the capture. Study 02 is a studio sample with illustrative fit notes and policies. Neither demo places orders.</span>
+      <span class="zh">研究 01 是基于 2026 年 12 月公开手机页面所做的独立概念重塑，非客户委托。评分和单价取自原截图。研究 02 为工作室样张，版型与政策仅作示意。两组演示均不会产生订单。</span>
     </p>
   </div>
 </section>
@@ -1072,14 +1068,14 @@ footer{background:var(--bone)}
   </div>
 </div>
 
-<!-- What We Do -->
+<!-- What I Do -->
 <section class="bento-sec" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow"><span class="en">WHAT WE DO</span><span class="zh">我们做什么</span></div>
+      <div class="eyebrow"><span class="en">WHAT I DO</span><span class="zh">我做什么</span></div>
       <h2>
         <span class="en">Focused Craft On The Pages That Decide The Order.</span>
-        <span class="zh">顾客会犹豫的那几步，我们逐一重做。</span>
+        <span class="zh">顾客会犹豫的那几步，我逐一重做。</span>
       </h2>
       <div class="tags-row">
         <span><span class="en">Product Pages</span><span class="zh">商品详情页</span></span>
@@ -1125,8 +1121,8 @@ footer{background:var(--bone)}
           <div class="b-kicker"><span class="en">03 · 1-ON-1 PARTNER</span><span class="zh">03 · 一对一专项合作</span></div>
           <h3><span class="en">Custom Scoped For Your Brand Alone</span><span class="zh">一店一策，单独定制方案</span></h3>
           <p style="margin-bottom:20px">
-            <span class="en">Every brand sells differently. We study your storefront first, talk directly over email, and write one clear scope and fee tailored to your actual needs.</span>
-            <span class="zh">每个品牌卖的货与面对的客人都不同。我们先看懂你的店，在邮件里把情况聊清楚，再按实际需要拟定范围与报价。</span>
+            <span class="en">Every brand sells differently. I study your storefront first, talk directly over email, and write one clear scope and fee tailored to your actual needs.</span>
+            <span class="zh">每个品牌卖的货与面对的客人都不同。我先看懂你的店，在邮件里把情况聊清楚，再按实际需要拟定范围与报价。</span>
           </p>
           <a class="btn btn-primary" href="#contact"><span class="en">Send Your Store Link ↗</span><span class="zh">发来店铺链接 ↗</span></a>
         </div>
@@ -1139,49 +1135,22 @@ footer{background:var(--bone)}
   </div>
 </section>
 
-<!-- 3-Col Feature Bar (Fresh, zero repetition with Band 10) -->
-<div class="micro-band">
-  <div class="wrap micro-grid">
-    <div class="micro-item">
-      <svg class="micro-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
-      <strong><span class="en">One Email, No Price List</span><span class="zh">一封信就开始，首信不报价</span></strong>
-      <span><span class="en">Send your URL — our first reply gives 2–3 direct notes on your page, never a sales deck.</span><span class="zh">发来店铺链接，第一封回信只讲看到的实话，不发推销套餐。</span></span>
-    </div>
-    <div class="micro-item">
-      <svg class="micro-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <strong><span class="en">Draft Copy Only</span><span class="zh">只改副本，你点头才发</span></strong>
-      <span><span class="en">All work lives in a private Shopify theme copy until you test it on your own phone.</span><span class="zh">全程只在主题副本里打磨，你在自己手机上看过满意再发布。</span></span>
-    </div>
-    <div class="micro-item">
-      <svg class="micro-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>
-      <strong><span class="en">30–60 Day Shared Review</span><span class="zh">上线留基线，30–60 天同看报表</span></strong>
-      <span><span class="en">We snapshot your pre-launch numbers and review the same Shopify reports together afterward.</span><span class="zh">上线前留好基线，30–60 天后按同一口径一起看真实后台数据。</span></span>
-    </div>
-  </div>
-</div>
-
 <!-- 50-Brand & Factory Wall -->
 <section class="partners-sec" id="partners">
   <div class="wrap">
     <div class="partners-head">
       <div>
-        <div class="eyebrow"><span class="en">TRACK RECORD · 50 BRANDS SHOWN · 50+ PROJECTS</span><span class="zh">实战履历 · 展示 50 家 · 50+ 一线参与</span></div>
+        <div class="eyebrow"><span class="en">EXPERIENCE IN CHINA</span><span class="zh">中国电商实战履历</span></div>
         <h2>
-          <span class="en">50 Retail Brands &amp; Source Factories We’ve Worked With.</span>
-          <span class="zh">一线参与过的 50 家零售品牌与源头工厂。</span>
+          <span class="en">50 Retail Brands &amp; Source Factories I’ve Worked With.</span>
+          <span class="zh">我一线参与过的 50 家零售品牌与源头工厂。</span>
         </h2>
         <p class="wall-currency-note">
-          <span class="en">Annual sales in Chinese yuan (CNY). Reference rate: US$ ≈ CNY ÷ 7.1 (Dec 2026) — shown in the detail bar below.</span>
-          <span class="zh">以下年销均为人民币口径，按品类可筛选；点选任意一家看它的关键看点。</span>
+          <span class="en">Annual sales per business · CNY 1M–3M/yr, ~US$140k–$420k. Select a name for details.</span>
+          <span class="zh">每家年销约人民币 100 万至 300 万元。点选任意一家，看它的关键做法。</span>
         </p>
       </div>
-      <div class="big-badge">
-        <b>50+</b>
-        <div>
-          <span class="en">50 brands shown · 50+ projects</span><span class="zh">展示 50 家 · 50+ 实战项目</span>
-          <small><span class="en">20 Retail · 30 Source Factories</span><span class="zh">20 家零售 · 30 家源头工厂</span></small>
-        </div>
-      </div>
+
     </div>
 
     <div class="cat-strip" role="group" aria-label="Filter by category">
@@ -1288,7 +1257,10 @@ footer{background:var(--bone)}
 <button type="button" class="pc pc-factory" data-group="factory" data-pillar="petfood" data-cny="2.5" data-zh-name="佛山和盛科技" data-en-name="Hesheng Pack" data-zh-cat="软包装设备与袋 · 3600万件" data-en-cat="Flexible Packaging" data-zh-sales="250万" data-en-sales="CNY 2.5M" data-zh-note="设备研发+包装袋一体化，两大主品年出3600万件" data-en-note="Packaging machinery + 36M flexible pouches/yr under one roof"><span class="pc-num"><i></i>49</span><span class="pc-name"><span class="en">Hesheng Pack</span><span class="zh">佛山和盛科技</span></span><span class="pc-rev"><span class="en">CNY 2.5M</span><span class="zh">250万</span></span></button>
 <button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="1.5" data-zh-name="中山聚宝楼" data-en-name="Jubaolou" data-zh-cat="细分文化工艺灯 · 80万件" data-en-cat="Cultural Craftware" data-zh-sales="150万" data-en-sales="CNY 1.5M" data-zh-note="垂直文化礼俗用品，酥油灯单一品类年出80万件需求极稳" data-en-note="800k cultural butter lamps/yr serving steady niche demand"><span class="pc-num"><i></i>50</span><span class="pc-name"><span class="en">Jubaolou</span><span class="zh">中山聚宝楼</span></span><span class="pc-rev"><span class="en">CNY 1.5M</span><span class="zh">150万</span></span></button>
     </div>
-
+    <button type="button" class="wall-more" id="wall-more" aria-expanded="false" aria-controls="grid-retail grid-factory">
+      <span class="when-closed"><span class="en">Show all 50 brands &amp; factories (38 more) ↓</span><span class="zh">展开全部 50 家实战履历（余 38 家）↓</span></span>
+      <span class="when-open"><span class="en">Show 12 highlights ↑</span><span class="zh">收起，查看精选 12 家 ↑</span></span>
+    </button>
     <div class="roster-inspector" id="roster-inspector" aria-live="polite">
       <div class="ri-main">
         <div class="ri-top">
@@ -1301,16 +1273,16 @@ footer{background:var(--bone)}
     </div>
 
     <p class="roster-foot">
-      <span class="en">Selected from 50+ China-based retail brands and source factories our founder has worked directly with (CNY 1M–3M/yr scale; US$ figures converted at CNY ÷ 7.1, Dec 2026). Revenue figures reflect each business’s own operations.</span>
-      <span class="zh">以上节选自创始人一线参与过的 50 余家中国零售品牌与源头工厂（年销 100 万–300 万级）。以上数据代表各品牌自身经营实绩。</span>
+      <span class="en">Sales reflect each business’s own operations. Approximate USD amounts use CNY 7.1 per US$1 (Dec 2026).</span>
+      <span class="zh">以上数据是各品牌自身的经营实绩。美元参考金额按 2026 年 12 月每美元约合 7.1 元人民币换算。</span>
     </p>
   </div>
 </section>
 
-<!-- How We Work (No repetition with Band 8!) -->
+<!-- Working together -->
 <section class="sage-banner">
   <div class="wrap">
-    <div class="eyebrow"><span class="en">HOW WE WORK</span><span class="zh">合作规矩</span></div>
+    <div class="eyebrow"><span class="en">HOW I WORK</span><span class="zh">合作规矩</span></div>
     <h2>
       <span class="en">Clear Scope. Calm Craft. Zero Guesswork.</span>
       <span class="zh">把规矩放在明处，把功夫花在实处。</span>
@@ -1329,36 +1301,36 @@ footer{background:var(--bone)}
         <span><span class="en">No public menu. Scope and fee match the actual work your store needs.</span><span class="zh">这里不挂统一套餐，读懂你的店之后按实际工作量私下报价。</span></span>
       </div>
       <div class="r4-box">
-        <strong><span class="en">04 · No Inflated Promises</span><span class="zh">04 · 不拍胸脯画饼</span></strong>
-        <span><span class="en">We never promise fixed % lifts — only honest design craft judged against real store numbers.</span><span class="zh">不承诺虚高的转化百分比，只用扎实的页面改造配真实后台数据检验。</span></span>
+        <strong><span class="en">04 · Real Store Numbers, Never Fake Lifts</span><span class="zh">04 · 不画饼，只看真实基线</span></strong>
+        <span><span class="en">No promised % lifts. We snapshot your pre-launch baseline and review the same Shopify reports together 30–60 days later.</span><span class="zh">不承诺虚高的转化百分比。上线前留好基线，30–60 天后按同一口径共看真实 Shopify 报表。</span></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Our Edge -->
+<!-- My Edge -->
 <section class="mission-sec" id="edge">
   <div class="wrap">
     <div class="mission-grid">
       <div>
-        <div class="eyebrow"><span class="en">OUR EDGE</span><span class="zh">我们的底气</span></div>
+        <div class="eyebrow"><span class="en">MY EDGE</span><span class="zh">我的底气</span></div>
         <h2>
-          <span class="en">Good Design Speaks For The Product — And Makes Ordering Natural.</span>
+          <span class="en">Good Design Lets The Product Speak — And Gets Out Of The Buyer’s Way.</span>
           <span class="zh">好的设计替产品说话，<br>让顾客顺理成章地买单。</span>
         </h2>
         <p>
-          <span class="en">We came up inside China’s most demanding e-commerce market, where a mobile product page has only seconds to earn trust.</span>
-          <span class="zh">我们在竞争最充分的中国电商一线成长起来——在小小的手机屏幕上，几秒钟就决定顾客是否愿意相信你、留下来买单。</span>
+          <span class="en">I cut my teeth in China’s hyper-competitive mobile e-commerce market, working hands-on with 50+ retail brands and source factories where a product page has seconds to earn trust.</span>
+          <span class="zh">我在竞争最充分的中国电商一线成长起来，亲手参与过 50 余家零售品牌与源头工厂——在手机屏幕上，商品页只有几秒钟来赢得信任。</span>
         </p>
         <p>
-          <span class="en">We bring that product, conversion, and supply-chain fluency to independent brands worldwide, expressed with calm, restrained visual craft.</span>
-          <span class="zh">我们把对产品、供应链与购买心理的深刻理解带给全球独立品牌，用克制而有分寸的视觉呈现出来；把喧闹留在原地。</span>
+          <span class="en">Now I bring that product and conversion discipline to independent brands worldwide — stripped of the noise, executed with quiet editorial restraint.</span>
+          <span class="zh">现在我把这套对产品、供应链与转化心理的理解带给海外独立品牌，去掉喧闹与套路，用克制而有分寸的视觉呈现出来。</span>
         </p>
-        <a class="btn btn-ivory" href="#compare"><span class="en">Revisit Before &amp; After ↑</span><span class="zh">再看改前改后 ↑</span></a>
+        <a class="btn btn-ivory" href="#contact"><span class="en">Start With One Product Page ↓</span><span class="zh">发一页给我看看 ↓</span></a>
       </div>
       <figure class="mission-visual">
-        <img src="assets/runqi-studio.webp" width="960" height="960" alt="Runqi 在办公桌前看着笔记本电脑" loading="lazy" decoding="async">
-        <figcaption><strong>Runqi</strong> · <span class="en">Founder, SLATE Studio</span><span class="zh">SLATE Studio 创始人</span></figcaption>
+        <img src="assets/runqi-studio.webp" width="960" height="1200" alt="Runqi 在办公桌前看着笔记本电脑" loading="lazy" decoding="async">
+        <figcaption><strong>Runqi</strong> · <span class="en">Founder, SLATE Studio — working directly with every brand over email.</span><span class="zh">SLATE Studio 创始人 — 所有沟通与页面重塑均由本人一对一负责。</span></figcaption>
       </figure>
     </div>
 
@@ -1405,7 +1377,7 @@ footer{background:var(--bone)}
       <span class="zh">第一眼，你最想让我看哪个商品页？</span>
     </h2>
     <p class="warm-cta-lead">
-      <span class="en">First reply: 2–3 specific notes on your page — no price list. If we’re not the right fit, I’ll tell you so. Attach one phone screenshot that feels off if you have one.</span>
+      <span class="en">First reply: 2–3 specific notes on your page — no price list. If I’m not the right fit, I’ll tell you so. Attach one phone screenshot that feels off if you have one.</span>
       <span class="zh">第一封回信不报价，只告诉你我看到的 2–3 处具体问题；如果不合适也会直说。随手附一张最别扭的手机截图，判断更准。</span>
     </p>
     <div class="cta-mail-row">
@@ -1427,8 +1399,8 @@ footer{background:var(--bone)}
         <div><span class="d-num">②</span><span><span class="en">The one thing that feels off (or what customers often ask): ___</span><span class="zh">最让你别扭的一处（或顾客常问的问题）：___</span></span></div>
       </div>
       <div class="draft-sign">
-        <span><span class="en">Arrived from our email? Just hit reply — same inbox.</span><span class="zh">如果是从我们的邮件点进来的，直接回复原邮件即可。</span></span>
-        <b><img src="assets/runqi-avatar.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span class="en">— Runqi, founder</span><span class="zh">— Runqi，创始人</span></b>
+        <span><span class="en">Arrived from my email? Just hit reply — same inbox.</span><span class="zh">如果是从我的邮件点进来的，直接回复原邮件即可。</span></span>
+        <b><img src="assets/runqi-avatar.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="en">— Runqi, founder</span><span class="zh">— Runqi，创始人</span></b>
       </div>
     </div>
 
@@ -1441,7 +1413,7 @@ footer{background:var(--bone)}
 
 <!-- Value Ribbon -->
 <div class="ribbon-band" aria-hidden="true">
-  <div class="rb-row"><div class="rb-track"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span></div></div><div class="rb-row"><div class="rb-track rb-rev"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span></div></div><div class="rb-row"><div class="rb-track"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span></div></div>
+  <div class="rb-row"><div class="rb-track"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span></div></div>
 </div>
 
 <!-- Footer -->
@@ -1472,12 +1444,12 @@ footer{background:var(--bone)}
         <div class="ft-col">
           <h4><span class="en">Work</span><span class="zh">作品与服务</span></h4>
           <a href="#compare"><span class="en">Before &amp; After</span><span class="zh">改前改后</span></a>
-          <a href="#services"><span class="en">What We Do</span><span class="zh">我们做什么</span></a>
-          <a href="#edge"><span class="en">Our Edge</span><span class="zh">我们的底气</span></a>
+          <a href="#services"><span class="en">What I Do</span><span class="zh">我做什么</span></a>
+          <a href="#edge"><span class="en">My Edge</span><span class="zh">我的底气</span></a>
         </div>
         <div class="ft-col">
           <h4><span class="en">Track Record</span><span class="zh">实战履历</span></h4>
-          <a href="#partners"><span class="en">50 Brands Shown</span><span class="zh">全部 50 家实战墙</span></a>
+          <a href="#partners" onclick="filterPillar('all')"><span class="en">50 Brands Shown</span><span class="zh">全部 50 家实战墙</span></a>
           <a href="#partners" onclick="filterPillar('petfood', true)"><span class="en">Pet, Food &amp; Pack</span><span class="zh">宠物食品包装</span></a>
           <a href="#partners" onclick="filterPillar('gear', true)"><span class="en">Sports &amp; Hardware</span><span class="zh">运动与五金</span></a>
         </div>
@@ -1489,8 +1461,8 @@ footer{background:var(--bone)}
       </div>
 
       <div class="ft-legal">
-        <span class="en">Independent storefront studies (such as RigStrips) are clearly labeled concepts based on public pages, not client engagements. We do not guarantee fixed sales or conversion lifts.</span>
-        <span class="zh">独立店铺研究（如 RigStrips）均为基于公开页面的概念重塑，非客户委托。我们不承诺固定销量或转化增长。</span>
+        <span class="en">Independent storefront studies (such as RigStrips) are clearly labeled concepts based on public pages, not client engagements. I do not guarantee fixed sales or conversion lifts.</span>
+        <span class="zh">独立店铺研究（如 RigStrips）均为基于公开页面的概念重塑，非客户委托。我不承诺固定销量或转化增长。</span>
       </div>
     </div>
   </div>
@@ -1565,25 +1537,19 @@ all('[data-hl-trigger]').forEach(card => {
 function updateSlideUI(){
   $('slide-1').hidden = slide !== 1;
   $('slide-2').hidden = slide !== 2;
-  const html = slide === 1
-    ? '<span class="en">01 / 02 · RigStrips (US Store Study)</span><span class="zh">01 / 02 · RigStrips（美国店铺研究）</span>'
-    : '<span class="en">02 / 02 · Field Trouser (Apparel Specimen)</span><span class="zh">02 / 02 · 野外长裤（服饰样张）</span>';
-  all('[data-slide-ind]').forEach(el => { el.innerHTML = html; });
+  all('[data-study]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.study) === slide));
+  });
 }
-function switchSlide(delta, fromBottom){
-  slide = slide === 1 ? 2 : 1;
-  pinnedHl = '';
-  setHighlight('');
-  updateSlideUI();
-  if(fromBottom){
-    const topBar = document.querySelector('.ba-top-bar');
-    if(topBar && topBar.getBoundingClientRect().top < 80){
-      topBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-}
-all('[data-slide-prev]').forEach(b => b.onclick = () => switchSlide(-1, b.id === 'prev-slide'));
-all('[data-slide-next]').forEach(b => b.onclick = () => switchSlide(1, b.id === 'next-slide'));
+all('[data-study]').forEach(btn => {
+  btn.onclick = () => {
+    if (slide === Number(btn.dataset.study)) return;
+    slide = Number(btn.dataset.study);
+    pinnedHl = '';
+    setHighlight('');
+    updateSlideUI();
+  };
+});
 
 // Mobile Original / Redesign toggle
 all('[data-mob-btn]').forEach(btn => {
@@ -1648,7 +1614,23 @@ $('app-add').onclick = () => {
 
 // 50-Partner Compact Wall: Pillar filter + Inspector (with USD eq at CNY ÷ 7.1) + Mobile in-place expand
 let activePillar = 'all';
+function expandWall(expand){
+  $('partners').classList.toggle('expanded', expand);
+  $('wall-more').setAttribute('aria-expanded', String(expand));
+}
+$('wall-more').onclick = () => {
+  const expand = !$('partners').classList.contains('expanded');
+  if (!expand) {
+    if (openMobTile) showPartnerDetail(openMobTile, true);
+    filterPillar('all');
+  }
+  expandWall(expand);
+  const target = expand ? $('grid-retail').children[6] : $('pillar-reset');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center', behavior:'instant'});
+};
 function filterPillar(p, forceOn){
+  expandWall(true);
   activePillar = (!forceOn && p === activePillar && p !== 'all') ? 'all' : p;
   all('[data-pillar-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pillarBtn === activePillar)));
   $('pillar-reset').setAttribute('aria-pressed', String(activePillar === 'all'));
